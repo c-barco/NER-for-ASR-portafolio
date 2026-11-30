@@ -1,0 +1,34 @@
+{
+  "language": "en",
+  "models": {
+    "en": "en_core_web_trf",
+    "de": "de_core_news_lg"
+  },
+  "labels": {
+    "en": [
+      "PERSON",
+      "ORG",
+      "GPE",
+      "LOC",
+      "FAC"
+    ],
+    "de": [
+      "PER",
+      "ORG",
+      "LOC"
+    ]
+  },
+  "strip_leading_determiners": true,
+  "min_chars": 3,
+  "max_keywords": 15,
+  "n_distractors": 3,
+  "seed": 42,
+  "model_name": "en_core_web_trf",
+  "keep_labels": [
+    "PERSON",
+    "ORG",
+    "GPE",
+    "LOC",
+    "FAC"
+  ]
+}

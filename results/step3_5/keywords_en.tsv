@@ -1,0 +1,251 @@
+sample_id	n_entities	entities	distractors	kw_entities	kw_entities_distractors
+uk_uk_27_08032016_5184799_5202048	0		England | Welsh | 400		Welsh, 400, England
+uk_uk_26_16102018_2841456_2854368	0		Fife | 2019 | Peter Hendy		2019, Peter Hendy, Fife
+uk_uk_9_26102021_1754528_1772928	5	80.9% | 2015 | just 36.6% | 2020 | 44.3	Averil Hart | UN | zero	44.3, 2015, 2020, just 36.6%, 80.9%	just 36.6%, 44.3, zero, UN, Averil Hart, 80.9%, 2020, 2015
+uk_uk_9_26102021_6544832_6561456	1	2013	Barnett | The World Health Organisation | approximately £100 million	2013	approximately £100 million, Barnett, The World Health Organisation, 2013
+uk_uk_26_16102018_1212896_1227871	1	Roger	every day | clinicians | Paula Sherriff	Roger	Paula Sherriff, clinicians, every day, Roger
+uk_uk_12_25012024_5673296_5686432	2	Indian Muslims | Indian	HS2 as England | Hamilton West | a year ago	Indian, Indian Muslims	Hamilton West, HS2 as England, Indian Muslims, Indian, a year ago
+uk_uk_12_25012024_2843136_2857808	4	664 | 174 | 44 | one year	two years | Ahmad | no more than four	44, one year, 664, 174	174, one year, 664, no more than four, two years, 44, Ahmad
+uk_uk_12_25012024_1732928_1751872	2	Parliament | Ministers	Wallis | the Parliamentary and Health Service Ombudsman | Roger	Ministers, Parliament	Wallis, Parliament, the Parliamentary and Health Service Ombudsman, Roger, Ministers
+uk_uk_9_26102021_1446799_1466742	5	hon | Strangford | Jim Shannon | Holyhead | Northern Ireland	Where’s Mum | National Autistic Society | Government	hon, Jim Shannon, Strangford, Northern Ireland, Holyhead	Strangford, Jim Shannon, Northern Ireland, Holyhead, National Autistic Society, hon, Where’s Mum, Government
+uk_uk_9_26102021_1772928_1784336	2	the Welsh Government | UK	Manchester | Kent | Barnett	the Welsh Government, UK	Kent, the Welsh Government, Manchester, Barnett, UK
+uk_uk_12_25012024_2221440_2240672	1	a year ago	Holyhead | Scotland | The Royal Society for the Prevention of Cruelty	a year ago	Holyhead, The Royal Society for the Prevention of Cruelty, Scotland, a year ago
+uk_uk_27_08032016_724896_741584	3	today | Cameron | UK	11% | Assemblies | two years	UK, Cameron, today	Cameron, 11%, UK, Assemblies, two years, today
+uk_uk_27_08032016_5835376_5847056	0		12 | a year ago | the United Kingdom		the United Kingdom, a year ago, 12
+uk_uk_27_08032016_139200_150688	0		Sikhs | National Autistic Society | Hungary		Sikhs, National Autistic Society, Hungary
+uk_uk_9_26102021_2143536_2160112	5	Select Committee | the Welsh Government | a single penny | the Department for Transport | HS2	May | 16.5% | the National Institute for Health and Care Excellence	the Welsh Government, HS2, a single penny, Select Committee, the Department for Transport	the Department for Transport, 16.5%, Select Committee, May, HS2, the National Institute for Health and Care Excellence, a single penny, the Welsh Government
+uk_uk_26_16102018_3321456_3332448	3	This week | Men’s Health | 30 days	70 | 4 million | Peter Hendy	30 days, This week, Men’s Health	This week, 70, Peter Hendy, Men’s Health, 30 days, 4 million
+uk_uk_12_25012024_2657776_2670368	1	Office	one | Lady | 10:23:00	Office	10:23:00, one, Lady, Office
+uk_uk_26_16102018_3915376_3930912	2	the United Kingdom | Scotland	Thousands | 1999 | Hindu	the United Kingdom, Scotland	Scotland, 1999, the United Kingdom, Hindu, Thousands
+uk_uk_9_26102021_2748511_2764528	3	two | Unionist | One	70 | October | ill health	Unionist, two, One	One, October, 70, ill health, Unionist, two
+uk_uk_9_26102021_1295103_1313344	3	Peter Hendy | UK Government | Wales	the Catholic Church | 2050 | Cuba	Wales, UK Government, Peter Hendy	Wales, 2050, Cuba, the Catholic Church, Peter Hendy, UK Government
+uk_uk_9_26102021_2451376_2461569	0		approximately £100 million | Network Rail | nearly £40 billion		Network Rail, approximately £100 million, nearly £40 billion
+uk_uk_9_26102021_1125424_1135936	1	Wales	Dave | 61% | at least one	Wales	61%, Dave, at least one, Wales
+uk_uk_9_26102021_6668624_6681472	2	£6 billion | covid-19	York Central | the UK Government | Ahmadiyya	£6 billion, covid-19	York Central, covid-19, the UK Government, £6 billion, Ahmadiyya
+uk_uk_9_26102021_685888_700400	0		the first half of 2017 | the 2015 to 2019 | nearly £40 billion		the first half of 2017, nearly £40 billion, the 2015 to 2019
+uk_uk_26_16102018_849248_862464	0		this United Kingdom of | a few minutes | the Access for All 2014		a few minutes, this United Kingdom of, the Access for All 2014
+uk_uk_26_16102018_6357183_6368784	1	Changing Places	Peter Hendy | NHS England | October	Changing Places	Changing Places, October, NHS England, Peter Hendy
+uk_uk_9_26102021_1846735_1862512	5	Wallis | Wales | approximately £100 million | HS2 | Wales	Nicaragua | Hamilton West | Where’s Mum	Wales, HS2, Wallis, Wales, approximately £100 million	Nicaragua, approximately £100 million, Hamilton West, Wales, Wales, HS2, Where’s Mum, Wallis
+uk_uk_27_08032016_4782832_4802096	1	Just a few weeks ago	ill health | Kaduna | Some 99%	Just a few weeks ago	ill health, Some 99%, Kaduna, Just a few weeks ago
+uk_uk_9_26102021_4886368_4904992	7	UK | £4.8 billion | the four years between 2021 and 2025 | at least £800 million | Scotland | Wales | Northern Ireland	approximately £100 million | next week | 61%	Wales, Northern Ireland, the four years between 2021 and 2025, UK, Scotland, at least £800 million, £4.8 billion	UK, Wales, the four years between 2021 and 2025, next week, approximately £100 million, Northern Ireland, £4.8 billion, 61%, Scotland, at least £800 million
+uk_uk_9_26102021_2488592_2508224	5	Labour Government | nearly £40 billion | Liz Saville Roberts | well over £100 billion | Treasury	70 | nearly 2 million | More than half	well over £100 billion, Treasury, nearly £40 billion, Labour Government, Liz Saville Roberts	nearly £40 billion, More than half, Treasury, well over £100 billion, Liz Saville Roberts, 70, nearly 2 million, Labour Government
+uk_uk_12_25012024_3490448_3509376	3	this United Kingdom of | Great Britain | Northern Ireland	EU | 47 | Cuba	Great Britain, this United Kingdom of, Northern Ireland	Cuba, 47, EU, this United Kingdom of, Northern Ireland, Great Britain
+uk_uk_9_26102021_2017216_2029472	2	Wales | HS2	Fulani | Kirklees | Britain	Wales, HS2	Fulani, Kirklees, Britain, HS2, Wales
+uk_uk_12_25012024_4075641_4091856	2	St Francis Xavier Catholic | June 2022	two years | 43.7% | no more than six	June 2022, St Francis Xavier Catholic	43.7%, two years, St Francis Xavier Catholic, no more than six, June 2022
+uk_uk_9_26102021_1550368_1563552	2	UK | Birmingham	yesterday | England | NHS	UK, Birmingham	England, Birmingham, NHS, UK, yesterday
+uk_uk_12_25012024_4875184_4892048	2	Parliament | yesterday	Northern Ireland | Rachael Maskell | the Rapid Support Forces	yesterday, Parliament	Rachael Maskell, the Rapid Support Forces, yesterday, Parliament, Northern Ireland
+uk_uk_9_26102021_459984_479847	5	Crewe | Manchester | Wales | Bristol | HS2	2013 | The National Audit Office | UN	HS2, Bristol, Crewe, Wales, Manchester	The National Audit Office, HS2, UN, 2013, Manchester, Bristol, Crewe, Wales
+uk_uk_26_16102018_3200336_3219607	0		HS2 | Sudan | each year		HS2, Sudan, each year
+uk_uk_27_08032016_1397760_1407849	3	Northern Ireland | the United Kingdom of Great Britain | Northern Ireland	Bexley Council | Sudanese | hundreds	Northern Ireland, the United Kingdom of Great Britain, Northern Ireland	the United Kingdom of Great Britain, hundreds, Sudanese, Northern Ireland, Bexley Council, Northern Ireland
+uk_uk_12_25012024_2448359_2466895	2	AI | FORB	43.7% | no more than four | 15,000	FORB, AI	43.7%, FORB, AI, 15,000, no more than four
+uk_uk_12_25012024_1246656_1264176	6	one | More than half | 400 | Christians | 249 | the first 36 hours	a few years ago | the Department for Transport | House	the first 36 hours, 249, More than half, Christians, one, 400	one, House, Christians, 249, a few years ago, More than half, the first 36 hours, 400, the Department for Transport
+uk_uk_12_25012024_957776_972992	5	15,000 | eight | Christmas | the morning | day	Glasgow | London | Indian Muslims	eight, Christmas, the morning, day, 15,000	15,000, the morning, Indian Muslims, Glasgow, Christmas, London, eight, day
+uk_uk_12_25012024_589935_600672	0		more than a century | Westminster | Lab/Co-op		more than a century, Westminster, Lab/Co-op
+uk_uk_26_16102018_113600_124121	2	the Public Gallery | today	October | Jim Shannon | Christian	the Public Gallery, today	today, October, the Public Gallery, Christian, Jim Shannon
+uk_uk_12_25012024_3413663_3424944	2	Pakistan | India	more than 27 million | House | just under 100	Pakistan, India	Pakistan, India, just under 100, House, more than 27 million
+uk_uk_26_16102018_3124240_3141040	6	NICE | Rachael Maskell | York Central | Lab/Co-op | Vale of York CCG | only 12.9%	Parliament | 22 | two years ago	Vale of York CCG, Rachael Maskell, NICE, Lab/Co-op, only 12.9%, York Central	York Central, two years ago, 22, Rachael Maskell, NICE, Parliament, only 12.9%, Lab/Co-op, Vale of York CCG
+uk_uk_26_16102018_266161_286161	0		24-hour | £108 billion | Batley		£108 billion, 24-hour, Batley
+uk_uk_27_08032016_935136_946176	2	over 3,500 | 2015	every 15 minutes | Lab/Co-op | Muslims	over 3,500, 2015	2015, over 3,500, every 15 minutes, Muslims, Lab/Co-op
+uk_uk_27_08032016_2223600_2243167	5	East Kilbride | Lesmahagow | Cameron | UK | four	1999 | 21.8% | More than half	four, UK, East Kilbride, Lesmahagow, Cameron	UK, 21.8%, East Kilbride, Cameron, More than half, 1999, four, Lesmahagow
+uk_uk_27_08032016_4738368_4749760	2	charities | Government	the age of 25 | May 2023 | NHS	charities, Government	May 2023, Government, NHS, charities, the age of 25
+uk_uk_9_26102021_1674871_1690255	4	£32.2 billion | 2012 | nine years later | £108 billion	20th | Assemblies | 30 days	2012, £108 billion, £32.2 billion, nine years later	20th, nine years later, 2012, £108 billion, Assemblies, £32.2 billion, 30 days
+uk_uk_27_08032016_2413056_2424528	2	one | Liz Saville Roberts	Batley | Scotland | Dump the Scales	one, Liz Saville Roberts	Scotland, Dump the Scales, one, Liz Saville Roberts, Batley
+uk_uk_9_26102021_5227152_5241183	2	zero | Department	June 2022 | Poplar and Limehouse | 2,000	Department, zero	June 2022, zero, Poplar and Limehouse, Department, 2,000
+uk_uk_27_08032016_4304816_4320256	5	Lithuania | Hungary | 2013 | 780% | 633%	New York | one year | the first half of 2017	Lithuania, 780%, 2013, Hungary, 633%	Lithuania, Hungary, one year, 633%, the first half of 2017, 780%, New York, 2013
+uk_uk_12_25012024_5013168_5028816	2	List World Watch List | David Rutley	2019-20 | Kaduna | the Republic of Ireland	David Rutley, List World Watch List	the Republic of Ireland, List World Watch List, 2019-20, David Rutley, Kaduna
+uk_uk_26_16102018_1940464_1955120	2	Sophie | the first half of 2017	the 2015 to 2019 | 2015 | York Central	Sophie, the first half of 2017	Sophie, 2015, the first half of 2017, York Central, the 2015 to 2019
+uk_uk_12_25012024_3728032_3746144	2	Christian | Christians	12 | European Union | the morning	Christians, Christian	Christian, 12, European Union, the morning, Christians
+uk_uk_26_16102018_6181840_6199216	2	Government | Battersea	Fulani | HS2 and Wales | BMI	Government, Battersea	HS2 and Wales, Fulani, Government, BMI, Battersea
+uk_uk_26_16102018_2488640_2507392	0		last week | Four | FORB		last week, FORB, Four
+uk_uk_9_26102021_1939616_1954960	2	the 21st century | Wales	the age of 25 | over 3,500 | Afghanistan	Wales, the 21st century	Afghanistan, Wales, the age of 25, the 21st century, over 3,500
+uk_uk_27_08032016_2144112_2155359	3	Penistone and Stocksbridge | Britain | Thirdly	Dump the Scales | 6 April this year | the first eight weeks	Britain, Penistone and Stocksbridge, Thirdly	Britain, 6 April this year, Penistone and Stocksbridge, Thirdly, the first eight weeks, Dump the Scales
+uk_uk_9_26102021_5143248_5162624	1	House	Jim Shannon | the Department for Transport | Select Committee	House	the Department for Transport, Jim Shannon, House, Select Committee
+uk_uk_9_26102021_4022080_4040752	1	Dhesi	Dewsbury | 633% | the past two years	Dhesi	633%, the past two years, Dhesi, Dewsbury
+uk_uk_27_08032016_5007824_5019760	3	Poplar and Limehouse | Jim Fitzpatrick | UKAS	Christians | BMI | Cameron	Jim Fitzpatrick, UKAS, Poplar and Limehouse	BMI, Christians, Jim Fitzpatrick, Cameron, Poplar and Limehouse, UKAS
+uk_uk_9_26102021_449280_459984	1	Wales	Clapham Junction | the Republic of Ireland | two years ago	Wales	two years ago, Wales, Clapham Junction, the Republic of Ireland
+uk_uk_9_26102021_497712_515568	6	Wales | Scotland | the Welsh Affairs Committee’s | Scotland | Scotland | Craig Williams	nearly 2 million | fourth | England	Craig Williams, Scotland, the Welsh Affairs Committee’s, Scotland, Scotland, Wales	nearly 2 million, fourth, Scotland, Wales, England, Scotland, Craig Williams, the Welsh Affairs Committee’s, Scotland
+uk_uk_12_25012024_2240672_2256640	3	Pakistan | Iran | Afghanistan	The Puppy Smuggling Scandal | eight | 44.3	Afghanistan, Pakistan, Iran	eight, Afghanistan, Iran, Pakistan, 44.3, The Puppy Smuggling Scandal
+uk_uk_27_08032016_5245840_5259456	2	one | one	the age of 13 | Wallis | between 700,000 and 1.9 million	one, one	one, the age of 13, one, Wallis, between 700,000 and 1.9 million
+uk_uk_9_26102021_3295616_3315567	4	Northern Ireland | Swansea | Wales | Wales	each year | One | more than £2 million	Wales, Northern Ireland, Wales, Swansea	Wales, more than £2 million, Swansea, One, Wales, each year, Northern Ireland
+uk_uk_26_16102018_4980415_4997232	4	Government | 2014 | £150 million | 70	Wad Madani | Network Rail | 2019	Government, 2014, £150 million, 70	Wad Madani, 2014, Network Rail, £150 million, 70, 2019, Government
+uk_uk_26_16102018_4714800_4727120	7	Jackie Doyle-Price | 2,000 | NHS | every month | the end of June this year | one | 10	article 9 | 2018-19 | Eritrea	2,000, 10, NHS, Jackie Doyle-Price, every month, one, the end of June this year	10, one, 2,000, 2018-19, Eritrea, NHS, every month, the end of June this year, article 9, Jackie Doyle-Price
+uk_uk_26_16102018_3110944_3124240	4	thousands | Dave | Thousands | every day	well over £100 billion | the age of 25 | the four years between 2021 and 2025	thousands, Dave, every day, Thousands	thousands, the four years between 2021 and 2025, Dave, Thousands, the age of 25, well over £100 billion, every day
+uk_uk_27_08032016_4290896_4304816	5	Dogs Trust | 61% | Britain | the 12 months | 2012	charities | Cuba | Averil’s	2012, the 12 months, Britain, Dogs Trust, 61%	Cuba, Britain, the 12 months, Averil’s, Dogs Trust, charities, 2012, 61%
+uk_uk_9_26102021_2260064_2275359	5	Scotland | 91.7% | Barnett | HS2 and Wales | zero	Denmark | Pip Mosscrop | more than a century	Barnett, zero, HS2 and Wales, Scotland, 91.7%	Pip Mosscrop, Scotland, zero, Denmark, more than a century, Barnett, 91.7%, HS2 and Wales
+uk_uk_26_16102018_5535344_5548800	3	nearly 2 million | last year | the Access for All 2014	Nigeria | Bexley Council | List World Watch List	last year, the Access for All 2014, nearly 2 million	List World Watch List, nearly 2 million, Nigeria, the Access for All 2014, last year, Bexley Council
+uk_uk_26_16102018_3998480_4010544	0		12 | The Kennel Club | HS2		HS2, The Kennel Club, 12
+uk_uk_12_25012024_1232240_1246656	0		HS2 | just 36.6% | £108 billion		£108 billion, HS2, just 36.6%
+uk_uk_26_16102018_62704_81039	1	two	Averil’s | FORB | eight	two	Averil’s, two, FORB, eight
+uk_uk_26_16102018_1396240_1408560	2	Scotland | the Scottish Government	Lab/Co-op | every day | 30%	the Scottish Government, Scotland	Lab/Co-op, the Scottish Government, 30%, Scotland, every day
+uk_uk_12_25012024_2428528_2448359	5	last year | UK | UN | next week | New York	One | Indian | Batley	last year, UN, New York, UK, next week	UK, Batley, One, New York, UN, next week, last year, Indian
+uk_uk_9_26102021_2676592_2693072	3	11% | Wales | Wales	only 12.9% | UK Government | Wallis	11%, Wales, Wales	Wales, Wales, 11%, Wallis, only 12.9%, UK Government
+uk_uk_27_08032016_4764656_4782832	0		South America | next week | Bexley Council		South America, Bexley Council, next week
+uk_uk_9_26102021_3967888_3979697	1	Wales	Aberdeen | Four | 6 April this year	Wales	Wales, Four, Aberdeen, 6 April this year
+uk_uk_9_26102021_4509168_4526576	10	2018-19 | Wales | 6.1% | England | Wales | 5.4% | England | Wales | Scotland | Network Rail’s	Cuba | India | £32.2 billion	Wales, Wales, 6.1%, England, England, Network Rail’s, Wales, 5.4%, 2018-19, Scotland	England, £32.2 billion, Network Rail’s, Wales, Cuba, England, India, Wales, 2018-19, Wales, 6.1%, Scotland, 5.4%
+uk_uk_12_25012024_1761936_1773840	2	2019 | 22	as many as 1.9 million | the Department of Health and Social Care | Averil’s	2019, 22	Averil’s, 22, 2019, the Department of Health and Social Care, as many as 1.9 million
+uk_uk_27_08032016_5392336_5407888	2	Jo Cox Absolutely | Friend	UK Government | Bexley Council | over 3,500	Jo Cox Absolutely, Friend	Bexley Council, Friend, UK Government, Jo Cox Absolutely, over 3,500
+uk_uk_27_08032016_712576_724896	4	the UK Government | England | the Scottish Government | today	no more than four | the Republic of Ireland | Belfast East	today, the Scottish Government, England, the UK Government	the UK Government, the Scottish Government, today, the Republic of Ireland, England, no more than four, Belfast East
+uk_uk_27_08032016_5381664_5392336	0		four | Glasgow | £6 billion		Glasgow, four, £6 billion
+uk_uk_27_08032016_4091248_4111191	3	as many as 1.9 million | UK | each year	£47 million | Cuba | two years ago	each year, as many as 1.9 million, UK	two years ago, as many as 1.9 million, UK, £47 million, each year, Cuba
+uk_uk_27_08032016_5900912_5915408	2	NHS England | Jo Cox	Muslims | Great Britain | Jackie Doyle-Price	Jo Cox, NHS England	Jo Cox, Jackie Doyle-Price, Great Britain, NHS England, Muslims
+uk_uk_26_16102018_6015136_6032176	4	the 2015 to 2019 | Government | £47 million | the 2019 to 2024	Thirdly | only one | as many as 1.9 million	£47 million, the 2019 to 2024, Government, the 2015 to 2019	the 2015 to 2019, only one, £47 million, Government, the 2019 to 2024, Thirdly, as many as 1.9 million
+uk_uk_12_25012024_6078672_6091183	2	Nigeria | UK	the other day | three | today	Nigeria, UK	Nigeria, UK, today, the other day, three
+uk_uk_9_26102021_871648_890080	0		2,000 | 15,000 | £150 million		£150 million, 15,000, 2,000
+uk_uk_9_26102021_1330688_1344560	7	Peter Hendy | some months ago | Gentleman | multi-million | Cambrian | Network Rail | the UK Government	a single penny | Iran | Battersea Park	Network Rail, Peter Hendy, Cambrian, multi-million, some months ago, Gentleman, the UK Government	Peter Hendy, Battersea Park, Network Rail, Iran, Cambrian, a single penny, multi-million, some months ago, the UK Government, Gentleman
+uk_uk_26_16102018_3521648_3534591	2	The National Audit Office | the other day	the Department of Health and Social Care | multi-million | NICE	The National Audit Office, the other day	multi-million, the Department of Health and Social Care, the other day, The National Audit Office, NICE
+uk_uk_26_16102018_1538080_1555264	5	Scotland | Four | Scotland | Glasgow | Edinburgh	Manchester | Kent | at least one	Four, Scotland, Glasgow, Edinburgh, Scotland	Four, Glasgow, Scotland, Scotland, at least one, Edinburgh, Kent, Manchester
+uk_uk_27_08032016_4362175_4374432	3	today | UK | each year	More than half | five months old | every 15 minutes	UK, today, each year	UK, today, every 15 minutes, five months old, each year, More than half
+uk_uk_26_16102018_1489984_1505360	1	the Scottish Government	Poplar and Limehouse | 2023 | nine years later	the Scottish Government	2023, nine years later, the Scottish Government, Poplar and Limehouse
+uk_uk_12_25012024_4959920_4970943	1	APPG	St Francis Xavier Catholic | half | a few years ago	APPG	a few years ago, APPG, half, St Francis Xavier Catholic
+uk_uk_27_08032016_3154096_3171376	2	the United Kingdom | Roger	European | only one | the age of 13	Roger, the United Kingdom	the age of 13, European, the United Kingdom, Roger, only one
+uk_uk_12_25012024_5811951_5831120	2	North East Cheshire | Pip Mosscrop	England | Strangford | zero	Pip Mosscrop, North East Cheshire	Pip Mosscrop, North East Cheshire, England, Strangford, zero
+uk_uk_12_25012024_3123024_3142176	3	one | One | Sikh	Peter Hendy | £108 billion | 70	one, Sikh, One	Peter Hendy, one, One, £108 billion, 70, Sikh
+uk_uk_26_16102018_5323376_5337392	0		two years ago | Dump the Scales | 65		Dump the Scales, 65, two years ago
+uk_uk_27_08032016_1420368_1431168	4	the United Kingdom of Great Britain | Northern Ireland | the Republic of Ireland | one	only 12.9% | just under 100 | the first 36 hours	the Republic of Ireland, Northern Ireland, one, the United Kingdom of Great Britain	the Republic of Ireland, just under 100, the first 36 hours, Northern Ireland, one, the United Kingdom of Great Britain, only 12.9%
+uk_uk_26_16102018_1505360_1522672	0		Kirklees | 19-year-old | the Access for All 2014		19-year-old, Kirklees, the Access for All 2014
+uk_uk_26_16102018_3870352_3882895	4	Lothian | Fife | Aberdeen | Glasgow	the Rapid Support Forces | night | More than half	Lothian, Fife, Aberdeen, Glasgow	Fife, More than half, Glasgow, night, the Rapid Support Forces, Aberdeen, Lothian
+uk_uk_9_26102021_3585360_3597055	3	the Department for Transport’s | Wales | Labour Government	ill health | Ministers | Hindus	Labour Government, the Department for Transport’s, Wales	Wales, ill health, Ministers, Labour Government, Hindus, the Department for Transport’s
+uk_uk_12_25012024_3024464_3042544	7	Pakistan | Ahmadiyya | the past year alone | 42 | Sikhs | Pakistan | Sikhs	Lithuania | every month | Dogs Trust	Ahmadiyya, Sikhs, 42, Sikhs, Pakistan, Pakistan, the past year alone	Dogs Trust, Pakistan, 42, Lithuania, every month, Sikhs, Pakistan, Ahmadiyya, Sikhs, the past year alone
+uk_uk_27_08032016_2213376_2223600	3	Hamilton West | SNP | Roger	December 2014 | roughly £5 billion | Labour Government	Roger, SNP, Hamilton West	Hamilton West, Roger, SNP, roughly £5 billion, December 2014, Labour Government
+uk_uk_26_16102018_671872_688112	3	Dump the Scales | Government | clinicians	249 | £150 million | Manchester	clinicians, Dump the Scales, Government	Government, clinicians, 249, Manchester, £150 million, Dump the Scales
+uk_uk_9_26102021_6603441_6620496	2	2015 | 2019-20	Ministers | 2,000 | Jack Russell	2019-20, 2015	2,000, 2019-20, Jack Russell, 2015, Ministers
+uk_uk_12_25012024_3586736_3599312	3	North Korea | 1 | Christians	the end of June this year | 2,000 | NICE	North Korea, 1, Christians	2,000, Christians, the end of June this year, North Korea, 1, NICE
+uk_uk_9_26102021_1563552_1577488	3	Wales | Crewe | Wales	at least £800 million | Peter Hendy | the first 36 hours	Wales, Wales, Crewe	Wales, the first 36 hours, Crewe, at least £800 million, Wales, Peter Hendy
+uk_uk_26_16102018_6815728_6834848	4	hon | Battersea | Lady | Government	a few years ago | Scotland | Sikhs	Government, hon, Lady, Battersea	a few years ago, Government, hon, Battersea, Lady, Sikhs, Scotland
+uk_uk_26_16102018_6531463_6546512	3	Clapham Junction | recent years | 300	two years ago | Afghanistan | the National Institute for Health and Care Excellence	Clapham Junction, 300, recent years	two years ago, Clapham Junction, Afghanistan, 300, the National Institute for Health and Care Excellence, recent years
+uk_uk_9_26102021_1802543_1822199	4	approximately £108 billion | Wales | roughly £5 billion | England	Men’s Health | Lothian | Vale of York CCG	Wales, roughly £5 billion, England, approximately £108 billion	Vale of York CCG, England, Lothian, approximately £108 billion, roughly £5 billion, Wales, Men’s Health
+uk_uk_12_25012024_3669504_3681760	3	article 9 | European | SNP	the Catholic Church | This week | Manchester	European, article 9, SNP	This week, SNP, article 9, European, the Catholic Church, Manchester
+uk_uk_12_25012024_5603296_5616736	5	hon | Strangford | British | Islamabad | Christian	Labour Government | first | £47 million	British, Strangford, Christian, hon, Islamabad	Strangford, British, £47 million, Labour Government, hon, Christian, first, Islamabad
+uk_uk_27_08032016_2086528_2098112	0		42 | Strangford | 24-hour		24-hour, 42, Strangford
+uk_uk_12_25012024_119455_136224	7	Parliament | annual | year | last week | Parliament | just under 100 | Parliament	Stasis | Holyhead | approximately £100 million	Parliament, year, Parliament, last week, annual, just under 100, Parliament	annual, approximately £100 million, Holyhead, Parliament, Parliament, Stasis, Parliament, just under 100, year, last week
+uk_uk_27_08032016_2348592_2359248	1	the UK Government	European | UKAS | recent months	the UK Government	the UK Government, recent months, European, UKAS
+uk_uk_9_26102021_6289712_6299952	2	Bexley Council | 2020	10.56 am | the age of 25 | 91.7%	2020, Bexley Council	Bexley Council, the age of 25, 2020, 91.7%, 10.56 am
+uk_uk_12_25012024_2479952_2490113	1	White Paper	Craig Williams | Hungary | covid-19	White Paper	White Paper, Hungary, covid-19, Craig Williams
+uk_uk_27_08032016_509087_527040	7	no more than six | the Kennel Club’s | no more than four | The Kennel Club | one | five | five months old	2023 | Stasis | Nigeria	five, The Kennel Club, no more than six, one, five months old, the Kennel Club’s, no more than four	The Kennel Club, Nigeria, Stasis, five months old, the Kennel Club’s, five, no more than six, no more than four, one, 2023
+uk_uk_26_16102018_4515904_4532160	4	December 2017 | the Parliamentary and Health Service Ombudsman | 19-year-old | Averil Hart	the 21st century | last summer | Twenty-fivevillageswereattacked;160people	19-year-old, December 2017, the Parliamentary and Health Service Ombudsman, Averil Hart	19-year-old, Averil Hart, December 2017, last summer, the Parliamentary and Health Service Ombudsman, the 21st century, Twenty-fivevillageswereattacked;160people
+uk_uk_12_25012024_4488769_4505968	2	Sudan | recent months	Edinburgh | Christians | £6 billion	recent months, Sudan	Edinburgh, Sudan, recent months, £6 billion, Christians
+uk_uk_27_08032016_2604585_2623808	1	5,000	recent months | two years ago | the 2015 to 2019	5,000	5,000, the 2015 to 2019, recent months, two years ago
+uk_uk_9_26102021_5606752_5621984	0		Dr Cameron | a single penny | well over £100 billion		a single penny, well over £100 billion, Dr Cameron
+uk_uk_9_26102021_6441760_6452073	1	43.7%	780% | 11% | zero	43.7%	780%, 11%, zero, 43.7%
+uk_uk_27_08032016_462529_476944	0		£6 billion | the Public Gallery | the Catholic Church		the Public Gallery, the Catholic Church, £6 billion
+uk_uk_26_16102018_5769559_5788458	0		Kirklees | Changing Places | over 3,500		Changing Places, over 3,500, Kirklees
+uk_uk_26_16102018_3860272_3870352	2	West Lothian | Glasgow	recent years | Ahmadiyya | New York	Glasgow, West Lothian	New York, Glasgow, recent years, West Lothian, Ahmadiyya
+uk_uk_27_08032016_1407849_1420368	0		10:23:00 | 61% | Manchester		61%, Manchester, 10:23:00
+uk_uk_9_26102021_4226464_4238480	2	Wales | UK	NHS | the morning | Bristol	UK, Wales	Bristol, NHS, the morning, Wales, UK
+uk_uk_26_16102018_5367536_5378192	0		recent months | June 2022 | fourth		fourth, June 2022, recent months
+uk_uk_26_16102018_5066639_5082064	0		1999 | 43.7% | Ahmadi Muslims		1999, 43.7%, Ahmadi Muslims
+uk_uk_12_25012024_5200832_5219312	3	Friend | Ahmad | UK	a single penny | five | article 9	UK, Ahmad, Friend	UK, Ahmad, article 9, a single penny, Friend, five
+uk_uk_9_26102021_4613816_4626559	2	the United Kingdom | Wales	Liz Saville Roberts | London | 47	Wales, the United Kingdom	Liz Saville Roberts, Wales, London, the United Kingdom, 47
+uk_uk_27_08032016_2025136_2045104	6	2014 | The Puppy Smuggling Scandal | UK | Lithuania | Hungary | December 2014	the United Kingdom | West Lothian | 30%	The Puppy Smuggling Scandal, UK, Hungary, December 2014, Lithuania, 2014	2014, December 2014, the United Kingdom, Lithuania, 30%, UK, West Lothian, Hungary, The Puppy Smuggling Scandal
+uk_uk_26_16102018_2990272_3010015	1	the National Institute for Health and Care Excellence	covid-19 | Muslims | Stasis	the National Institute for Health and Care Excellence	the National Institute for Health and Care Excellence, Muslims, Stasis, covid-19
+uk_uk_27_08032016_2485984_2504128	4	The World Health Organisation | every 15 minutes | 40% | Some 99%	80.9% | HS2 as England | every day	Some 99%, 40%, every 15 minutes, The World Health Organisation	80.9%, The World Health Organisation, Some 99%, every day, 40%, every 15 minutes, HS2 as England
+uk_uk_26_16102018_4532160_4549856	3	Averil’s | Averil’s | NHS	night | the 2015 to 2019 | Jack Russell	NHS, Averil’s, Averil’s	NHS, Averil’s, Jack Russell, the 2015 to 2019, night, Averil’s
+uk_uk_26_16102018_2952608_2972239	0		today | every month | Islamabad		today, every month, Islamabad
+uk_uk_9_26102021_6837424_6855776	2	ill health | Bexley	west coast | £47 million | Nicaragua	ill health, Bexley	west coast, Nicaragua, ill health, Bexley, £47 million
+uk_uk_26_16102018_4752320_4768064	1	NHS	Ahmadpur Sial | Crewe | approximately £108 billion	NHS	approximately £108 billion, Crewe, Ahmadpur Sial, NHS
+uk_uk_9_26102021_4755536_4771936	3	Wales | HS2 | another £5 billion	Friend | Sophie | 47	Wales, another £5 billion, HS2	Sophie, 47, another £5 billion, HS2, Friend, Wales
+uk_uk_12_25012024_939632_957776	5	Christmas day | Nigeria | Fulani | Christian | Twenty-fivevillageswereattacked;160people	Where’s Mum | Jackie Doyle-Price | the Public Gallery	Twenty-fivevillageswereattacked;160people, Fulani, Nigeria, Christmas day, Christian	Jackie Doyle-Price, Fulani, Christmas day, Twenty-fivevillageswereattacked;160people, the Public Gallery, Christian, Where’s Mum, Nigeria
+uk_uk_26_16102018_2427792_2444800	1	NHS	Cambrian | Denmark | the other day	NHS	the other day, Cambrian, Denmark, NHS
+uk_uk_12_25012024_1078528_1092368	2	the Jubilee Room | Dominic	Manchester | 44 | Islamabad	Dominic, the Jubilee Room	44, Dominic, Manchester, the Jubilee Room, Islamabad
+uk_uk_27_08032016_1681184_1693024	1	Jack Russell	Hamilton West | 70 | Treasury	Jack Russell	Treasury, 70, Hamilton West, Jack Russell
+uk_uk_27_08032016_6088384_6099584	2	Batley | Kirklees	Parvovirus | Pendle | Lesmahagow	Batley, Kirklees	Parvovirus, Batley, Kirklees, Pendle, Lesmahagow
+uk_uk_26_16102018_1118800_1137536	0		5,000 | Ahmadpur Sial | last summer		5,000, Ahmadpur Sial, last summer
+uk_uk_27_08032016_3515568_3527744	1	Parvovirus	May | Hinduism | Government	Parvovirus	Government, May, Parvovirus, Hinduism
+uk_uk_26_16102018_5749744_5769559	0		Paula Sherriff | the first half of 2017 | Hindus		Paula Sherriff, Hindus, the first half of 2017
+uk_uk_9_26102021_4827456_4844943	1	hon	the 2019 to 2024 | 44 | half	hon	the 2019 to 2024, half, 44, hon
+uk_uk_9_26102021_4264544_4283680	3	the Welsh Government | the Welsh Government | Welsh	Craig Williams | 61% | NICE	the Welsh Government, Welsh, the Welsh Government	61%, NICE, Welsh, the Welsh Government, the Welsh Government, Craig Williams
+uk_uk_9_26102021_5043072_5059360	4	Crewe | west coast | west coast | UK	five | 2019 | Assemblies	Crewe, west coast, UK, west coast	UK, 2019, Crewe, five, Assemblies, west coast, west coast
+uk_uk_27_08032016_586432_601904	1	Assemblies	Dogs Trust | next week | Averil’s	Assemblies	Dogs Trust, next week, Averil’s, Assemblies
+uk_uk_27_08032016_3171376_3184768	3	Dr Cameron | a few minutes | 10:23:00	hundreds | 44 | ill health	10:23:00, Dr Cameron, a few minutes	10:23:00, 44, Dr Cameron, hundreds, ill health, a few minutes
+uk_uk_9_26102021_5710368_5724768	1	Government	the end of June this year | Sophie | Liz Saville Roberts	Government	Liz Saville Roberts, Sophie, Government, the end of June this year
+uk_uk_12_25012024_4198960_4215168	0		Wales | Hindus | the Parliamentary and Health Service Ombudsman		the Parliamentary and Health Service Ombudsman, Hindus, Wales
+uk_uk_9_26102021_1477248_1487344	2	UK | UK Government	United Kingdom | 6 April this year | 2019-20	UK Government, UK	UK, 6 April this year, United Kingdom, 2019-20, UK Government
+uk_uk_27_08032016_476944_493984	1	Where’s Mum	Indian | £108 billion | Islamabad	Where’s Mum	Indian, Where’s Mum, Islamabad, £108 billion
+uk_uk_27_08032016_5494112_5512096	2	61% | National Autistic Society	2019-20 | The Puppy Smuggling Scandal | Sudanese	61%, National Autistic Society	The Puppy Smuggling Scandal, 61%, Sudanese, National Autistic Society, 2019-20
+uk_uk_27_08032016_3864015_3875392	0		more than 27 million | 47 | Christmas		more than 27 million, Christmas, 47
+uk_uk_12_25012024_1482784_1499904	2	October 2022 to seven years | Christian	last week | Queenstown Road | HS2 and Wales	October 2022 to seven years, Christian	Christian, last week, Queenstown Road, HS2 and Wales, October 2022 to seven years
+uk_uk_9_26102021_5937248_5952320	1	Bexley	October 2022 to seven years | Hamilton West | 400	Bexley	October 2022 to seven years, Hamilton West, Bexley, 400
+uk_uk_26_16102018_2218496_2228649	0		Vale of York CCG | Gentleman | 70		70, Vale of York CCG, Gentleman
+uk_uk_9_26102021_2387920_2405680	4	Wales | Welsh | British | United Kingdom	Dogs Trust | 91.7% | Friend	British, Welsh, United Kingdom, Wales	Dogs Trust, Wales, Friend, Welsh, United Kingdom, British, 91.7%
+uk_uk_27_08032016_678464_694016	1	UK	the Kennel Club’s | Twenty-fivevillageswereattacked;160people | Clapham Junction	UK	the Kennel Club’s, Twenty-fivevillageswereattacked;160people, UK, Clapham Junction
+uk_uk_27_08032016_1111088_1130112	2	two years ago | UK	EU | Just a few weeks ago | nine years later	UK, two years ago	two years ago, UK, Just a few weeks ago, EU, nine years later
+uk_uk_9_26102021_4672512_4691312	3	Wales | England | Pendle	Kirklees | some months ago | Cameron	England, Pendle, Wales	Wales, Pendle, some months ago, England, Kirklees, Cameron
+uk_uk_9_26102021_3377120_3391392	6	HS2 | Wales | HS2 | England | Barnett | Wales	Christians | North Korea | BMI	HS2, HS2, Barnett, Wales, England, Wales	England, Barnett, Christians, HS2, Wales, HS2, North Korea, Wales, BMI
+uk_uk_9_26102021_1954960_1973520	4	Treasury | HS2 | Barnett | Wales	Averil Hart | approximately £100 million | year	Barnett, HS2, Wales, Treasury	HS2, year, Averil Hart, approximately £100 million, Treasury, Barnett, Wales
+uk_uk_12_25012024_2902256_2917504	5	Ahmadpur Sial | Hindu | more than a century | Hinduism | Pakistan	Home Office | recent years | two years ago	Hindu, Ahmadpur Sial, Hinduism, Pakistan, more than a century	two years ago, Hinduism, Hindu, Ahmadpur Sial, Home Office, Pakistan, more than a century, recent years
+uk_uk_27_08032016_5740080_5751968	2	today | Batley	2012 | the past year alone | Strangford	today, Batley	2012, today, the past year alone, Batley, Strangford
+uk_uk_27_08032016_438767_452368	0		article 9 | annually | 1999		article 9, annually, 1999
+uk_uk_9_26102021_3844144_3858112	6	Wales | Wales | the United Kingdom | British | Barnettised | Dhesi	well over £100 billion | 10:23:00 | NICE	British, Wales, Barnettised, the United Kingdom, Wales, Dhesi	well over £100 billion, Dhesi, Wales, Wales, Barnettised, British, 10:23:00, the United Kingdom, NICE
+uk_uk_27_08032016_2581520_2594399	2	Dogs Trust | Kent	one | Clapham Junction | 5,000	Kent, Dogs Trust	Kent, 5,000, Clapham Junction, one, Dogs Trust
+uk_uk_27_08032016_2396848_2413056	0		a few years ago | the 2019 to 2024 | New York		a few years ago, New York, the 2019 to 2024
+uk_uk_27_08032016_5915408_5931072	1	Batley	Fulani | FORB | Muslims	Batley	Muslims, FORB, Fulani, Batley
+uk_uk_27_08032016_4181937_4201472	1	One	England | yesterday | White Paper	One	White Paper, England, One, yesterday
+uk_uk_12_25012024_338736_357136	1	Christians	at least one | Ahmad | Jack Russell	Christians	Christians, Jack Russell, Ahmad, at least one
+uk_uk_26_16102018_30720_46304	2	at least one | one	Home Office | Pakistan | Treasury	at least one, one	Home Office, Pakistan, Treasury, at least one, one
+uk_uk_27_08032016_112071_125168	1	three	Jack Russell | nearly £40 billion | Lithuania	three	Lithuania, three, nearly £40 billion, Jack Russell
+uk_uk_12_25012024_2980736_2991984	3	Ahmadi Muslims | Muslims | Pakistan	Parvovirus | Holyhead | some months ago	Ahmadi Muslims, Muslims, Pakistan	Holyhead, some months ago, Pakistan, Muslims, Parvovirus, Ahmadi Muslims
+uk_uk_26_16102018_5638752_5656128	3	Battersea Park | Queenstown Road | Queenstown	43.7% | Home Office | the 2019 to 2024	Queenstown Road, Queenstown, Battersea Park	Battersea Park, Queenstown, the 2019 to 2024, 43.7%, Home Office, Queenstown Road
+uk_uk_12_25012024_2040848_2056800	2	four | four	United Kingdom | five | night	four, four	four, four, United Kingdom, five, night
+uk_uk_27_08032016_5784144_5801808	1	2,500	6 April this year | October 2022 to seven years | £6 billion	2,500	2,500, October 2022 to seven years, 6 April this year, £6 billion
+uk_uk_27_08032016_1076976_1093967	1	European Union	43.7% | Pakistan | Muslims	European Union	Muslims, Pakistan, European Union, 43.7%
+uk_uk_12_25012024_2056800_2072895	2	October | 24-hour	Pakistan | Just a few weeks ago | Bristol	October, 24-hour	Pakistan, October, Just a few weeks ago, 24-hour, Bristol
+uk_uk_12_25012024_4319392_4331760	1	Sudan	£4.8 billion | Battersea Power Station | Bexley Council	Sudan	£4.8 billion, Bexley Council, Battersea Power Station, Sudan
+uk_uk_27_08032016_3715888_3730464	3	Scotland | 6 April this year | Scotland	May 2023 | the Access for All 2014 | Network Rail	Scotland, Scotland, 6 April this year	Network Rail, the Access for All 2014, May 2023, 6 April this year, Scotland, Scotland
+uk_uk_9_26102021_3315567_3328656	1	HS2 as England	Wallis | Kirklees | Twenty-fivevillageswereattacked;160people	HS2 as England	Twenty-fivevillageswereattacked;160people, Kirklees, Wallis, HS2 as England
+uk_uk_27_08032016_3671663_3688960	6	The Royal Society for the Prevention of Cruelty | between 700,000 and 1.9 million | UK | each year | more than £2 million | annually	Dhesi | two years ago | the 2019 to 2024	more than £2 million, annually, The Royal Society for the Prevention of Cruelty, UK, between 700,000 and 1.9 million, each year	annually, between 700,000 and 1.9 million, each year, The Royal Society for the Prevention of Cruelty, UK, Dhesi, two years ago, the 2019 to 2024, more than £2 million
+uk_uk_9_26102021_4741888_4755536	0		Battersea Power Station | NICE | 2020		NICE, Battersea Power Station, 2020
+uk_uk_12_25012024_747904_760048	1	Stasis	the four years between 2021 and 2025 | Dr Cameron | the end of June this year	Stasis	Stasis, Dr Cameron, the four years between 2021 and 2025, the end of June this year
+uk_uk_12_25012024_1340512_1359504	7	2024 | South America | Nicaragua | Cuba | Nicaragua | the last year | the Catholic Church	the Scottish Government | the end of June this year | the past year alone	Nicaragua, Cuba, 2024, the last year, South America, Nicaragua, the Catholic Church	the past year alone, 2024, the Scottish Government, Cuba, the Catholic Church, the last year, the end of June this year, South America, Nicaragua, Nicaragua
+uk_uk_12_25012024_4259104_4272400	4	2023 | Muslim | Nigeria | Kaduna	Dewsbury | 12 | The World Health Organisation	Nigeria, 2023, Kaduna, Muslim	12, The World Health Organisation, Dewsbury, 2023, Kaduna, Muslim, Nigeria
+uk_uk_27_08032016_2623808_2635232	2	May | Dogs Trust	SNP | article 9 | Hindu	Dogs Trust, May	Dogs Trust, May, article 9, Hindu, SNP
+uk_uk_26_16102018_6766943_6786335	0		Gentleman | 22 | Birmingham		Gentleman, Birmingham, 22
+uk_uk_27_08032016_3630816_3644864	0		Thirdly | Treasury | UKAS		Thirdly, Treasury, UKAS
+uk_uk_9_26102021_3485632_3499760	0		Home Office | night | yesterday		yesterday, Home Office, night
+uk_uk_27_08032016_4441600_4456752	0		eight | Friend | October 2022 to seven years		eight, Friend, October 2022 to seven years
+uk_uk_12_25012024_847488_866671	5	hundreds | Hindus | Sikhs | Christians | 12	South America | AI | Christmas day	Sikhs, hundreds, Hindus, Christians, 12	Sikhs, AI, Christians, South America, 12, hundreds, Christmas day, Hindus
+uk_uk_27_08032016_3810863_3822000	1	UK	the United Kingdom | the last year | Wessex	UK	Wessex, UK, the last year, the United Kingdom
+uk_uk_9_26102021_5667630_5680272	2	Bexley Council | Bexley	Scotland | Bristol | nearly £40 billion	Bexley, Bexley Council	Bexley Council, Bexley, Bristol, Scotland, nearly £40 billion
+uk_uk_27_08032016_3485120_3500048	0		Liz Saville Roberts | nearly £40 billion | a few minutes		Liz Saville Roberts, nearly £40 billion, a few minutes
+uk_uk_27_08032016_1383232_1397760	4	Belfast East | about a year ago | Northern Ireland | zero	Wallis | two | Clapham Junction	zero, Belfast East, about a year ago, Northern Ireland	Northern Ireland, Wallis, about a year ago, two, Clapham Junction, zero, Belfast East
+uk_uk_12_25012024_4673296_4684305	1	Eritrea	North East Cheshire | Indian Muslims | White Paper	Eritrea	White Paper, North East Cheshire, Indian Muslims, Eritrea
+uk_uk_12_25012024_4423296_4440992	4	Wad Madani | the Rapid Support Forces | one | Sudan	year | the Public Gallery | nine years later	the Rapid Support Forces, Sudan, one, Wad Madani	year, one, Sudan, Wad Madani, nine years later, the Public Gallery, the Rapid Support Forces
+uk_uk_27_08032016_4579760_4599760	4	Home Office | 1999 | five | 2014	Christmas day | Pakistan | the National Institute for Health and Care Excellence	1999, five, 2014, Home Office	2014, Pakistan, five, 1999, the National Institute for Health and Care Excellence, Christmas day, Home Office
+uk_uk_12_25012024_4368031_4384512	2	Sudan | Sudanese	the four years between 2021 and 2025 | the United Kingdom | Kaduna	Sudanese, Sudan	the four years between 2021 and 2025, Kaduna, the United Kingdom, Sudanese, Sudan
+uk_uk_27_08032016_2359248_2378919	1	today	a few minutes | David Rutley | Kirklees	today	a few minutes, Kirklees, David Rutley, today
+uk_uk_26_16102018_6561168_6573840	1	annual	NHS | Swansea | Edinburgh	annual	NHS, Swansea, annual, Edinburgh
+uk_uk_9_26102021_6142608_6161712	10	30% | Bexley | the age of 25 | Bexley | fourth | 65 | London | 16.5% | 21.8% | 2050	National Autistic Society | Indian | BMI	fourth, London, the age of 25, 2050, Bexley, 21.8%, Bexley, 30%, 16.5%, 65	fourth, London, 30%, 65, 21.8%, National Autistic Society, Bexley, 2050, BMI, Indian, 16.5%, Bexley, the age of 25
+uk_uk_27_08032016_2315984_2329152	0		Friend | Pendle | recent years		Pendle, Friend, recent years
+uk_uk_26_16102018_3171932_3186080	1	BMI	Iran | Battersea Power Station | day	BMI	Battersea Power Station, Iran, BMI, day
+uk_uk_26_16102018_5625696_5638752	4	two | Battersea | Nine | Battersea Power Station	December 2017 | Great Britain | the Welsh Government	Battersea, Battersea Power Station, two, Nine	Nine, Great Britain, the Welsh Government, December 2017, Battersea Power Station, Battersea, two
+uk_uk_27_08032016_3833840_3844320	1	thousands	Lab/Co-op | Birmingham | Jim Fitzpatrick	thousands	Birmingham, Jim Fitzpatrick, Lab/Co-op, thousands
+uk_uk_26_16102018_4829407_4844320	3	hon | Dewsbury | Paula Sherriff	Thirdly | Afghanistan | December 2014	Paula Sherriff, Dewsbury, hon	Dewsbury, December 2014, hon, Afghanistan, Paula Sherriff, Thirdly
+uk_uk_27_08032016_5951072_5970448	4	two years | half | Public Health England | first	approximately £108 billion | St Francis Xavier Catholic | Office	half, Public Health England, first, two years	St Francis Xavier Catholic, approximately £108 billion, Office, first, Public Health England, half, two years
+uk_uk_26_16102018_444176_456464	2	the age of 13 | Lorna	five | June 2022 | The World Health Organisation	Lorna, the age of 13	June 2022, five, the age of 13, Lorna, The World Health Organisation
+uk_uk_12_25012024_5458192_5473120	4	one | Christians | May 2023 | IRFBA	covid-19 | hundreds | Muslims	May 2023, one, Christians, IRFBA	covid-19, IRFBA, Muslims, one, May 2023, hundreds, Christians
+uk_uk_12_25012024_5219312_5232624	2	47 | FORB	Craig Williams | a few years ago | Batley	47, FORB	Craig Williams, FORB, 47, Batley, a few years ago
+uk_uk_26_16102018_5483184_5500128	4	four | Clapham Junction | more than 27 million | last year	Ahmadi Muslims | Select Committee | Fulani	Clapham Junction, more than 27 million, four, last year	Ahmadi Muslims, Select Committee, four, last year, Fulani, more than 27 million, Clapham Junction
+uk_uk_12_25012024_2014848_2028704	0		multi-million | Fife | Changing Places		multi-million, Fife, Changing Places
+uk_uk_26_16102018_638384_654816	0		hundreds | St Francis Xavier Catholic | Parliament		St Francis Xavier Catholic, Parliament, hundreds
+uk_uk_12_25012024_5043840_5058592	0		List World Watch List | Clapham Junction | 65		List World Watch List, Clapham Junction, 65
+uk_uk_26_16102018_6155632_6166943	0		more than a century | Afghanistan | Jim Fitzpatrick		Jim Fitzpatrick, more than a century, Afghanistan
+uk_uk_27_08032016_5202048_5212736	1	UK	Roger | Vale of York CCG | nearly 2 million	UK	Vale of York CCG, nearly 2 million, UK, Roger
+uk_uk_27_08032016_1056976_1076976	0		2,500 | some months ago | the Kennel Club’s		2,500, some months ago, the Kennel Club’s
+uk_uk_9_26102021_6414288_6426992	1	only one	recent months | South America | Christians	only one	South America, Christians, only one, recent months
+uk_uk_26_16102018_5584719_5598559	4	20th | Wessex | 4 million | last year	nearly 2 million | Holyhead | 2024	4 million, Wessex, last year, 20th	Holyhead, nearly 2 million, last year, 2024, 20th, Wessex, 4 million
+uk_uk_12_25012024_2670368_2688783	0		5.4% | at least one | each year		at least one, 5.4%, each year
+uk_uk_27_08032016_5351504_5366960	0		2024 | Public Health England | May 2023		2024, Public Health England, May 2023
+uk_uk_12_25012024_4552816_4563312	3	India | Indian | last summer	Pip Mosscrop | October | More than half	Indian, last summer, India	Indian, Pip Mosscrop, last summer, More than half, October, India
+uk_uk_27_08032016_3228272_3242528	0		eight | May 2023 | Belfast East		eight, Belfast East, May 2023
+uk_uk_9_26102021_5162624_5179232	2	the past two years | 10.56 am	North Korea | Islamabad | Parvovirus	10.56 am, the past two years	Islamabad, the past two years, Parvovirus, 10.56 am, North Korea
+uk_uk_12_25012024_707248_720415	1	a few years ago	the 12 months | 10 | List World Watch List	a few years ago	List World Watch List, a few years ago, the 12 months, 10
+uk_uk_9_26102021_5084752_5101904	8	Scotland | the Department for Transport | England | Wales | Wales | Barnett | the Welsh Government | England	Jo Cox | 249 | 65	England, Scotland, England, the Welsh Government, Wales, the Department for Transport, Wales, Barnett	the Department for Transport, Wales, Wales, the Welsh Government, England, Jo Cox, 65, Barnett, Scotland, England, 249
+uk_uk_26_16102018_4802864_4815104	0		the Department for Transport | Parliament | the National Institute for Health and Care Excellence		the National Institute for Health and Care Excellence, the Department for Transport, Parliament
+uk_uk_9_26102021_5578048_5590048	2	Bexley | Bexley	FORB | three | day	Bexley, Bexley	three, FORB, Bexley, Bexley, day
+uk_uk_9_26102021_6009329_6019649	2	the Department of Health and Social Care | the Ministry of Housing, Communities and Local Government	Changing Places | Welsh | half	the Department of Health and Social Care, the Ministry of Housing, Communities and Local Government	the Ministry of Housing, Communities and Local Government, Welsh, the Department of Health and Social Care, half, Changing Places
+uk_uk_27_08032016_2291456_2301513	1	the first eight weeks	NHS | the Department of Health and Social Care | 44	the first eight weeks	NHS, 44, the Department of Health and Social Care, the first eight weeks
+uk_uk_9_26102021_4816992_4827456	2	two | Wales	annually | Christmas | £47 million	Wales, two	annually, two, £47 million, Christmas, Wales
+uk_uk_12_25012024_3815152_3829344	2	first | Westminster	well over £100 billion | Government | last year	first, Westminster	last year, Government, Westminster, well over £100 billion, first
+uk_uk_12_25012024_5170335_5183664	1	Denmark	2015 | More than half | Jim Fitzpatrick	Denmark	Jim Fitzpatrick, Denmark, More than half, 2015
+uk_uk_27_08032016_661312_678464	1	EU	Battersea Power Station | today | Battersea	EU	Battersea, EU, Battersea Power Station, today
+uk_uk_12_25012024_557344_572496	1	night	AI | 15,000 | December 2014	night	December 2014, night, 15,000, AI
+uk_uk_12_25012024_5303327_5315616	0		the Catholic Church | Dr Cameron | Friend		Dr Cameron, the Catholic Church, Friend

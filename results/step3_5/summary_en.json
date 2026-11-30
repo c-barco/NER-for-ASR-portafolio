@@ -1,0 +1,182 @@
+{
+  "run_name": "eurospeech_en_test_baseline",
+  "language": "en",
+  "n_clips": 250,
+  "n_clips_with_entities": 200,
+  "ner": {
+    "language": "en",
+    "models": {
+      "en": "en_core_web_trf",
+      "de": "de_core_news_lg"
+    },
+    "labels": {
+      "en": [
+        "PERSON",
+        "ORG",
+        "GPE",
+        "LOC",
+        "FAC"
+      ],
+      "de": [
+        "PER",
+        "ORG",
+        "LOC"
+      ]
+    },
+    "strip_leading_determiners": true,
+    "min_chars": 3,
+    "max_keywords": 15,
+    "n_distractors": 3,
+    "seed": 42,
+    "model_name": "en_core_web_trf",
+    "keep_labels": [
+      "PERSON",
+      "ORG",
+      "GPE",
+      "LOC",
+      "FAC"
+    ]
+  },
+  "all_clips": [
+    {
+      "condition": "baseline",
+      "clips": 250.0,
+      "corpus WER": 0.2687176094387474,
+      "corpus CER": 0.18127003510914363,
+      "mean WER": 0.30483168160699653,
+      "entity recall": 0.7037037037037037
+    },
+    {
+      "condition": "entities",
+      "clips": 250.0,
+      "corpus WER": 0.2649685742639762,
+      "corpus CER": 0.17991528010990687,
+      "mean WER": 0.3005122685365758,
+      "entity recall": 0.7407407407407407
+    },
+    {
+      "condition": "entities_distractors",
+      "clips": 250.0,
+      "corpus WER": 0.2649685742639762,
+      "corpus CER": 0.17989619905357962,
+      "mean WER": 0.29929227590161095,
+      "entity recall": 0.7354497354497355
+    }
+  ],
+  "clips_with_entities": [
+    {
+      "condition": "baseline",
+      "clips": 200.0,
+      "corpus WER": 0.271461716937355,
+      "corpus CER": 0.18154167854766656,
+      "mean WER": 0.2727526119116254,
+      "entity recall": 0.7037037037037037
+    },
+    {
+      "condition": "entities",
+      "clips": 200.0,
+      "corpus WER": 0.2668213457076566,
+      "corpus CER": 0.17985457656116338,
+      "mean WER": 0.2673533455735994,
+      "entity recall": 0.7407407407407407
+    },
+    {
+      "condition": "entities_distractors",
+      "clips": 200.0,
+      "corpus WER": 0.2672307902279241,
+      "corpus CER": 0.1799258625605931,
+      "mean WER": 0.26783668309969755,
+      "entity recall": 0.7354497354497355
+    }
+  ],
+  "paired_tests": [
+    {
+      "comparison": "entities | WER | clips with entities",
+      "clips": "200",
+      "mean dWER": "-0.005399266338025994",
+      "95% CI": "[-0.0095, -0.0015]",
+      "improved": "36",
+      "worse": "15",
+      "unchanged": "149",
+      "Wilcoxon p": "0.0006672367775976244",
+      "mean dCER": NaN
+    },
+    {
+      "comparison": "entities | WER | all clips",
+      "clips": "250",
+      "mean dWER": "-0.004319413070420795",
+      "95% CI": "[-0.0076, -0.0012]",
+      "improved": "36",
+      "worse": "15",
+      "unchanged": "199",
+      "Wilcoxon p": "0.0006672367775976244",
+      "mean dCER": NaN
+    },
+    {
+      "comparison": "entities | CER | clips with entities",
+      "clips": "200",
+      "mean dWER": NaN,
+      "95% CI": "[-0.0061, +0.0015]",
+      "improved": "39",
+      "worse": "19",
+      "unchanged": "142",
+      "Wilcoxon p": "0.018396227328202144",
+      "mean dCER": "-0.002224700978524302"
+    },
+    {
+      "comparison": "entities | CER | all clips",
+      "clips": "250",
+      "mean dWER": NaN,
+      "95% CI": "[-0.0049, +0.0012]",
+      "improved": "39",
+      "worse": "19",
+      "unchanged": "192",
+      "Wilcoxon p": "0.018396227328202144",
+      "mean dCER": "-0.0017797607828194417"
+    },
+    {
+      "comparison": "entities_distractors | WER | clips with entities",
+      "clips": "200",
+      "mean dWER": "-0.004915928811927825",
+      "95% CI": "[-0.0122, +0.0030]",
+      "improved": "34",
+      "worse": "18",
+      "unchanged": "148",
+      "Wilcoxon p": "0.004891245767688193",
+      "mean dCER": NaN
+    },
+    {
+      "comparison": "entities_distractors | WER | all clips",
+      "clips": "250",
+      "mean dWER": "-0.005539405705385631",
+      "95% CI": "[-0.0136, +0.0022]",
+      "improved": "39",
+      "worse": "23",
+      "unchanged": "188",
+      "Wilcoxon p": "0.006183766676111259",
+      "mean dCER": NaN
+    },
+    {
+      "comparison": "entities_distractors | CER | clips with entities",
+      "clips": "200",
+      "mean dWER": NaN,
+      "95% CI": "[-0.0100, +0.0050]",
+      "improved": "36",
+      "worse": "22",
+      "unchanged": "142",
+      "Wilcoxon p": "0.10646680248005246",
+      "mean dCER": "-0.0026216270393266904"
+    },
+    {
+      "comparison": "entities_distractors | CER | all clips",
+      "clips": "250",
+      "mean dWER": NaN,
+      "95% CI": "[-0.0095, +0.0042]",
+      "improved": "42",
+      "worse": "30",
+      "unchanged": "178",
+      "Wilcoxon p": "0.18168559359003822",
+      "mean dCER": "-0.002682929867327753"
+    }
+  ]
+}
