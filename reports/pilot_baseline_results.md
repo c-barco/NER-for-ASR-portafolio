@@ -2,11 +2,15 @@
 
 ## Dataset selection
 
-Multilingual LibriSpeech contains read audiobooks. VoxPopuli contains European
-Parliament speech. Both appear in IBM's published Granite 4 ASR training data.
-We chose EuroSpeech for parliamentary speech and its UK and German test splits.
-IBM's training table omits EuroSpeech by name. Recording-level overlap is unknown.
-[MLS](https://www.openslr.org/94/) · [VoxPopuli](https://github.com/facebookresearch/voxpopuli) · [EuroSpeech](https://huggingface.co/datasets/disco-eth/EuroSpeech) · [Granite 4](https://huggingface.co/ibm-granite/granite-4.0-1b-speech)
+We selected EuroSpeech for its parliamentary recordings and its UK and
+German test splits. Steps 3 to 5 use the same 250 English baseline clips.
+
+We also considered Multilingual LibriSpeech, which contains audiobooks,
+and VoxPopuli, which contains European Parliament speech. IBM lists both
+in Granite 4's published training data. EuroSpeech is absent from that
+list by name, and recording-level overlap is unknown.
+
+[EuroSpeech](https://huggingface.co/datasets/disco-eth/EuroSpeech) · [MLS](https://www.openslr.org/94/) · [VoxPopuli](https://github.com/facebookresearch/voxpopuli) · [Granite 4](https://huggingface.co/ibm-granite/granite-4.0-1b-speech)
 
 ## Baseline results
 

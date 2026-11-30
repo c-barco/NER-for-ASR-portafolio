@@ -1,7 +1,9 @@
 # NER for ASR
 
-Granite 4 Speech baseline on English and German EuroSpeech test recordings.
+We selected EuroSpeech for this project. Step 5 compares Granite 4 Speech
+with and without named-entity keywords on the same 250 English test clips.
 
-[Notebook](notebooks/01_baseline_evaluation.ipynb) · [WER/CER report](reports/pilot_baseline_results.md)
-
-[English recordings for the name-error analysis](results/metrics/eurospeech_en_test_baseline_results_without_context.tsv)
+- [Step 5 report](reports/step5_report.pdf)
+- [Step 5 results by clip](results/step3_5/comparison_en.tsv)
+- [Dataset review and baseline results](reports/pilot_baseline_results.md)
+- [Baseline notebook](notebooks/01_baseline_evaluation.ipynb)

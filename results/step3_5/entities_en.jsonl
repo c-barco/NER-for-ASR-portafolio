@@ -1,0 +1,250 @@
+{"sample_id": "uk_uk_27_08032016_5184799_5202048", "entities": [], "keywords": []}
+{"sample_id": "uk_uk_26_16102018_2841456_2854368", "entities": [], "keywords": []}
+{"sample_id": "uk_uk_9_26102021_1754528_1772928", "entities": [{"text": "80.9%", "type": "PERCENT"}, {"text": "2015", "type": "DATE"}, {"text": "just 36.6%", "type": "PERCENT"}, {"text": "2020", "type": "DATE"}, {"text": "44.3", "type": "CARDINAL"}], "keywords": ["80.9%", "2015", "just 36.6%", "2020", "44.3"]}
+{"sample_id": "uk_uk_9_26102021_6544832_6561456", "entities": [{"text": "2013", "type": "DATE"}], "keywords": ["2013"]}
+{"sample_id": "uk_uk_26_16102018_1212896_1227871", "entities": [{"text": "Roger", "type": "PERSON"}], "keywords": ["Roger"]}
+{"sample_id": "uk_uk_12_25012024_5673296_5686432", "entities": [{"text": "Indian Muslims", "type": "NORP"}, {"text": "Indian", "type": "NORP"}], "keywords": ["Indian Muslims", "Indian"]}
+{"sample_id": "uk_uk_12_25012024_2843136_2857808", "entities": [{"text": "664", "type": "CARDINAL"}, {"text": "174", "type": "CARDINAL"}, {"text": "44", "type": "CARDINAL"}, {"text": "one year", "type": "DATE"}], "keywords": ["664", "174", "44", "one year"]}
+{"sample_id": "uk_uk_12_25012024_1732928_1751872", "entities": [{"text": "Parliament", "type": "ORG"}, {"text": "Ministers", "type": "PERSON"}], "keywords": ["Parliament", "Ministers"]}
+{"sample_id": "uk_uk_9_26102021_1446799_1466742", "entities": [{"text": "hon", "type": "ORG"}, {"text": "Strangford", "type": "PERSON"}, {"text": "Jim Shannon", "type": "PERSON"}, {"text": "Holyhead", "type": "ORG"}, {"text": "Northern Ireland", "type": "GPE"}], "keywords": ["hon", "Strangford", "Jim Shannon", "Holyhead", "Northern Ireland"]}
+{"sample_id": "uk_uk_9_26102021_1772928_1784336", "entities": [{"text": "the Welsh Government", "type": "ORG"}, {"text": "UK", "type": "GPE"}], "keywords": ["the Welsh Government", "UK"]}
+{"sample_id": "uk_uk_12_25012024_2221440_2240672", "entities": [{"text": "a year ago", "type": "DATE"}], "keywords": ["a year ago"]}
+{"sample_id": "uk_uk_27_08032016_724896_741584", "entities": [{"text": "today", "type": "DATE"}, {"text": "Cameron", "type": "PERSON"}, {"text": "UK", "type": "GPE"}], "keywords": ["today", "Cameron", "UK"]}
+{"sample_id": "uk_uk_27_08032016_5835376_5847056", "entities": [], "keywords": []}
+{"sample_id": "uk_uk_27_08032016_139200_150688", "entities": [], "keywords": []}
+{"sample_id": "uk_uk_9_26102021_2143536_2160112", "entities": [{"text": "Select Committee", "type": "ORG"}, {"text": "the Welsh Government", "type": "ORG"}, {"text": "a single penny", "type": "MONEY"}, {"text": "the Department for Transport", "type": "ORG"}, {"text": "HS2", "type": "PERSON"}], "keywords": ["Select Committee", "the Welsh Government", "a single penny", "the Department for Transport", "HS2"]}
+{"sample_id": "uk_uk_26_16102018_3321456_3332448", "entities": [{"text": "This week", "type": "DATE"}, {"text": "Men’s Health", "type": "ORG"}, {"text": "30 days", "type": "DATE"}], "keywords": ["This week", "Men’s Health", "30 days"]}
+{"sample_id": "uk_uk_12_25012024_2657776_2670368", "entities": [{"text": "Office", "type": "ORG"}], "keywords": ["Office"]}
+{"sample_id": "uk_uk_26_16102018_3915376_3930912", "entities": [{"text": "the United Kingdom", "type": "GPE"}, {"text": "Scotland", "type": "GPE"}], "keywords": ["the United Kingdom", "Scotland"]}
+{"sample_id": "uk_uk_9_26102021_2748511_2764528", "entities": [{"text": "two", "type": "CARDINAL"}, {"text": "Unionist", "type": "NORP"}, {"text": "One", "type": "CARDINAL"}], "keywords": ["two", "Unionist", "One"]}
+{"sample_id": "uk_uk_9_26102021_1295103_1313344", "entities": [{"text": "Peter Hendy", "type": "PERSON"}, {"text": "UK Government", "type": "ORG"}, {"text": "Wales", "type": "GPE"}], "keywords": ["Peter Hendy", "UK Government", "Wales"]}
+{"sample_id": "uk_uk_9_26102021_2451376_2461569", "entities": [], "keywords": []}
+{"sample_id": "uk_uk_9_26102021_1125424_1135936", "entities": [{"text": "Wales", "type": "GPE"}], "keywords": ["Wales"]}
+{"sample_id": "uk_uk_9_26102021_6668624_6681472", "entities": [{"text": "£6 billion", "type": "MONEY"}, {"text": "covid-19", "type": "PRODUCT"}], "keywords": ["£6 billion", "covid-19"]}
+{"sample_id": "uk_uk_9_26102021_685888_700400", "entities": [], "keywords": []}
+{"sample_id": "uk_uk_26_16102018_849248_862464", "entities": [], "keywords": []}
+{"sample_id": "uk_uk_26_16102018_6357183_6368784", "entities": [{"text": "Changing Places", "type": "ORG"}], "keywords": ["Changing Places"]}
+{"sample_id": "uk_uk_9_26102021_1846735_1862512", "entities": [{"text": "Wallis", "type": "PERSON"}, {"text": "Wales", "type": "GPE"}, {"text": "approximately £100 million", "type": "MONEY"}, {"text": "HS2", "type": "PERSON"}, {"text": "Wales", "type": "GPE"}], "keywords": ["Wallis", "Wales", "approximately £100 million", "HS2"]}
+{"sample_id": "uk_uk_27_08032016_4782832_4802096", "entities": [{"text": "Just a few weeks ago", "type": "DATE"}], "keywords": ["Just a few weeks ago"]}
+{"sample_id": "uk_uk_9_26102021_4886368_4904992", "entities": [{"text": "UK", "type": "GPE"}, {"text": "£4.8 billion", "type": "MONEY"}, {"text": "the four years between 2021 and 2025", "type": "DATE"}, {"text": "at least £800 million", "type": "MONEY"}, {"text": "Scotland", "type": "GPE"}, {"text": "Wales", "type": "GPE"}, {"text": "Northern Ireland", "type": "GPE"}], "keywords": ["UK", "£4.8 billion", "the four years between 2021 and 2025", "at least £800 million", "Scotland", "Wales", "Northern Ireland"]}
+{"sample_id": "uk_uk_9_26102021_2488592_2508224", "entities": [{"text": "Labour Government", "type": "ORG"}, {"text": "nearly £40 billion", "type": "MONEY"}, {"text": "Liz Saville Roberts", "type": "PERSON"}, {"text": "well over £100 billion", "type": "MONEY"}, {"text": "Treasury", "type": "ORG"}], "keywords": ["Labour Government", "nearly £40 billion", "Liz Saville Roberts", "well over £100 billion", "Treasury"]}
+{"sample_id": "uk_uk_12_25012024_3490448_3509376", "entities": [{"text": "this United Kingdom of", "type": "GPE"}, {"text": "Great Britain", "type": "GPE"}, {"text": "Northern Ireland", "type": "GPE"}], "keywords": ["this United Kingdom of", "Great Britain", "Northern Ireland"]}
+{"sample_id": "uk_uk_9_26102021_2017216_2029472", "entities": [{"text": "Wales", "type": "GPE"}, {"text": "HS2", "type": "PERSON"}], "keywords": ["Wales", "HS2"]}
+{"sample_id": "uk_uk_12_25012024_4075641_4091856", "entities": [{"text": "St Francis Xavier Catholic", "type": "PERSON"}, {"text": "June 2022", "type": "DATE"}], "keywords": ["St Francis Xavier Catholic", "June 2022"]}
+{"sample_id": "uk_uk_9_26102021_1550368_1563552", "entities": [{"text": "UK", "type": "GPE"}, {"text": "Birmingham", "type": "GPE"}], "keywords": ["UK", "Birmingham"]}
+{"sample_id": "uk_uk_12_25012024_4875184_4892048", "entities": [{"text": "Parliament", "type": "ORG"}, {"text": "yesterday", "type": "DATE"}], "keywords": ["Parliament", "yesterday"]}
+{"sample_id": "uk_uk_9_26102021_459984_479847", "entities": [{"text": "Crewe", "type": "GPE"}, {"text": "Manchester", "type": "PERSON"}, {"text": "Wales", "type": "GPE"}, {"text": "Bristol", "type": "ORG"}, {"text": "HS2", "type": "PERSON"}], "keywords": ["Crewe", "Manchester", "Wales", "Bristol", "HS2"]}
+{"sample_id": "uk_uk_26_16102018_3200336_3219607", "entities": [], "keywords": []}
+{"sample_id": "uk_uk_27_08032016_1397760_1407849", "entities": [{"text": "Northern Ireland", "type": "GPE"}, {"text": "the United Kingdom of Great Britain", "type": "GPE"}, {"text": "Northern Ireland", "type": "GPE"}], "keywords": ["Northern Ireland", "the United Kingdom of Great Britain"]}
+{"sample_id": "uk_uk_12_25012024_2448359_2466895", "entities": [{"text": "AI", "type": "GPE"}, {"text": "FORB", "type": "ORG"}], "keywords": ["AI", "FORB"]}
+{"sample_id": "uk_uk_12_25012024_1246656_1264176", "entities": [{"text": "one", "type": "CARDINAL"}, {"text": "More than half", "type": "CARDINAL"}, {"text": "400", "type": "CARDINAL"}, {"text": "Christians", "type": "NORP"}, {"text": "249", "type": "CARDINAL"}, {"text": "the first 36 hours", "type": "TIME"}], "keywords": ["one", "More than half", "400", "Christians", "249", "the first 36 hours"]}
+{"sample_id": "uk_uk_12_25012024_957776_972992", "entities": [{"text": "15,000", "type": "CARDINAL"}, {"text": "eight", "type": "CARDINAL"}, {"text": "Christmas", "type": "DATE"}, {"text": "the morning", "type": "TIME"}, {"text": "day", "type": "DATE"}], "keywords": ["15,000", "eight", "Christmas", "the morning", "day"]}
+{"sample_id": "uk_uk_12_25012024_589935_600672", "entities": [], "keywords": []}
+{"sample_id": "uk_uk_26_16102018_113600_124121", "entities": [{"text": "the Public Gallery", "type": "ORG"}, {"text": "today", "type": "DATE"}], "keywords": ["the Public Gallery", "today"]}
+{"sample_id": "uk_uk_12_25012024_3413663_3424944", "entities": [{"text": "Pakistan", "type": "GPE"}, {"text": "India", "type": "GPE"}], "keywords": ["Pakistan", "India"]}
+{"sample_id": "uk_uk_26_16102018_3124240_3141040", "entities": [{"text": "NICE", "type": "ORG"}, {"text": "Rachael Maskell", "type": "PERSON"}, {"text": "York Central", "type": "ORG"}, {"text": "Lab/Co-op", "type": "ORG"}, {"text": "Vale of York CCG", "type": "ORG"}, {"text": "only 12.9%", "type": "PERCENT"}], "keywords": ["NICE", "Rachael Maskell", "York Central", "Lab/Co-op", "Vale of York CCG", "only 12.9%"]}
+{"sample_id": "uk_uk_26_16102018_266161_286161", "entities": [], "keywords": []}
+{"sample_id": "uk_uk_27_08032016_935136_946176", "entities": [{"text": "over 3,500", "type": "CARDINAL"}, {"text": "2015", "type": "DATE"}], "keywords": ["over 3,500", "2015"]}
+{"sample_id": "uk_uk_27_08032016_2223600_2243167", "entities": [{"text": "East Kilbride", "type": "GPE"}, {"text": "Lesmahagow", "type": "PERSON"}, {"text": "Cameron", "type": "PERSON"}, {"text": "UK", "type": "GPE"}, {"text": "four", "type": "CARDINAL"}], "keywords": ["East Kilbride", "Lesmahagow", "Cameron", "UK", "four"]}
+{"sample_id": "uk_uk_27_08032016_4738368_4749760", "entities": [{"text": "charities", "type": "ORG"}, {"text": "Government", "type": "ORG"}], "keywords": ["charities", "Government"]}
+{"sample_id": "uk_uk_9_26102021_1674871_1690255", "entities": [{"text": "£32.2 billion", "type": "MONEY"}, {"text": "2012", "type": "DATE"}, {"text": "nine years later", "type": "DATE"}, {"text": "£108 billion", "type": "MONEY"}], "keywords": ["£32.2 billion", "2012", "nine years later", "£108 billion"]}
+{"sample_id": "uk_uk_27_08032016_2413056_2424528", "entities": [{"text": "one", "type": "CARDINAL"}, {"text": "Liz Saville Roberts", "type": "PERSON"}], "keywords": ["one", "Liz Saville Roberts"]}
+{"sample_id": "uk_uk_9_26102021_5227152_5241183", "entities": [{"text": "zero", "type": "CARDINAL"}, {"text": "Department", "type": "ORG"}], "keywords": ["zero", "Department"]}
+{"sample_id": "uk_uk_27_08032016_4304816_4320256", "entities": [{"text": "Lithuania", "type": "GPE"}, {"text": "Hungary", "type": "GPE"}, {"text": "2013", "type": "DATE"}, {"text": "780%", "type": "PERCENT"}, {"text": "633%", "type": "PERCENT"}], "keywords": ["Lithuania", "Hungary", "2013", "780%", "633%"]}
+{"sample_id": "uk_uk_12_25012024_5013168_5028816", "entities": [{"text": "List World Watch List", "type": "ORG"}, {"text": "David Rutley", "type": "PERSON"}], "keywords": ["List World Watch List", "David Rutley"]}
+{"sample_id": "uk_uk_26_16102018_1940464_1955120", "entities": [{"text": "Sophie", "type": "ORG"}, {"text": "the first half of 2017", "type": "DATE"}], "keywords": ["Sophie", "the first half of 2017"]}
+{"sample_id": "uk_uk_12_25012024_3728032_3746144", "entities": [{"text": "Christian", "type": "NORP"}, {"text": "Christians", "type": "NORP"}], "keywords": ["Christian", "Christians"]}
+{"sample_id": "uk_uk_26_16102018_6181840_6199216", "entities": [{"text": "Government", "type": "ORG"}, {"text": "Battersea", "type": "PERSON"}], "keywords": ["Government", "Battersea"]}
+{"sample_id": "uk_uk_26_16102018_2488640_2507392", "entities": [], "keywords": []}
+{"sample_id": "uk_uk_9_26102021_1939616_1954960", "entities": [{"text": "the 21st century", "type": "DATE"}, {"text": "Wales", "type": "GPE"}], "keywords": ["the 21st century", "Wales"]}
+{"sample_id": "uk_uk_27_08032016_2144112_2155359", "entities": [{"text": "Penistone and Stocksbridge", "type": "ORG"}, {"text": "Britain", "type": "GPE"}, {"text": "Thirdly", "type": "ORDINAL"}], "keywords": ["Penistone and Stocksbridge", "Britain", "Thirdly"]}
+{"sample_id": "uk_uk_9_26102021_5143248_5162624", "entities": [{"text": "House", "type": "ORG"}], "keywords": ["House"]}
+{"sample_id": "uk_uk_9_26102021_4022080_4040752", "entities": [{"text": "Dhesi", "type": "PERSON"}], "keywords": ["Dhesi"]}
+{"sample_id": "uk_uk_27_08032016_5007824_5019760", "entities": [{"text": "Poplar and Limehouse", "type": "WORK_OF_ART"}, {"text": "Jim Fitzpatrick", "type": "PERSON"}, {"text": "UKAS", "type": "GPE"}], "keywords": ["Poplar and Limehouse", "Jim Fitzpatrick", "UKAS"]}
+{"sample_id": "uk_uk_9_26102021_449280_459984", "entities": [{"text": "Wales", "type": "GPE"}], "keywords": ["Wales"]}
+{"sample_id": "uk_uk_9_26102021_497712_515568", "entities": [{"text": "Wales", "type": "ORG"}, {"text": "Scotland", "type": "GPE"}, {"text": "the Welsh Affairs Committee’s", "type": "ORG"}, {"text": "Scotland", "type": "GPE"}, {"text": "Scotland", "type": "GPE"}, {"text": "Craig Williams", "type": "PERSON"}], "keywords": ["Wales", "Scotland", "the Welsh Affairs Committee’s", "Craig Williams"]}
+{"sample_id": "uk_uk_12_25012024_2240672_2256640", "entities": [{"text": "Pakistan", "type": "GPE"}, {"text": "Iran", "type": "GPE"}, {"text": "Afghanistan", "type": "GPE"}], "keywords": ["Pakistan", "Iran", "Afghanistan"]}
+{"sample_id": "uk_uk_27_08032016_5245840_5259456", "entities": [{"text": "one", "type": "CARDINAL"}, {"text": "one", "type": "CARDINAL"}], "keywords": ["one"]}
+{"sample_id": "uk_uk_9_26102021_3295616_3315567", "entities": [{"text": "Northern Ireland", "type": "GPE"}, {"text": "Swansea", "type": "GPE"}, {"text": "Wales", "type": "GPE"}, {"text": "Wales", "type": "GPE"}], "keywords": ["Northern Ireland", "Swansea", "Wales"]}
+{"sample_id": "uk_uk_26_16102018_4980415_4997232", "entities": [{"text": "Government", "type": "ORG"}, {"text": "2014", "type": "DATE"}, {"text": "£150 million", "type": "MONEY"}, {"text": "70", "type": "CARDINAL"}], "keywords": ["Government", "2014", "£150 million", "70"]}
+{"sample_id": "uk_uk_26_16102018_4714800_4727120", "entities": [{"text": "Jackie Doyle-Price", "type": "PERSON"}, {"text": "2,000", "type": "CARDINAL"}, {"text": "NHS", "type": "ORG"}, {"text": "every month", "type": "DATE"}, {"text": "the end of June this year", "type": "DATE"}, {"text": "one", "type": "CARDINAL"}, {"text": "10", "type": "CARDINAL"}], "keywords": ["Jackie Doyle-Price", "2,000", "NHS", "every month", "the end of June this year", "one", "10"]}
+{"sample_id": "uk_uk_26_16102018_3110944_3124240", "entities": [{"text": "thousands", "type": "CARDINAL"}, {"text": "Dave", "type": "PERSON"}, {"text": "Thousands", "type": "CARDINAL"}, {"text": "every day", "type": "DATE"}], "keywords": ["thousands", "Dave", "Thousands", "every day"]}
+{"sample_id": "uk_uk_27_08032016_4290896_4304816", "entities": [{"text": "Dogs Trust", "type": "ORG"}, {"text": "61%", "type": "PERCENT"}, {"text": "Britain", "type": "GPE"}, {"text": "the 12 months", "type": "DATE"}, {"text": "2012", "type": "DATE"}], "keywords": ["Dogs Trust", "61%", "Britain", "the 12 months", "2012"]}
+{"sample_id": "uk_uk_9_26102021_2260064_2275359", "entities": [{"text": "Scotland", "type": "GPE"}, {"text": "91.7%", "type": "PERCENT"}, {"text": "Barnett", "type": "PERSON"}, {"text": "HS2 and Wales", "type": "WORK_OF_ART"}, {"text": "zero", "type": "CARDINAL"}], "keywords": ["Scotland", "91.7%", "Barnett", "HS2 and Wales", "zero"]}
+{"sample_id": "uk_uk_26_16102018_5535344_5548800", "entities": [{"text": "nearly 2 million", "type": "CARDINAL"}, {"text": "last year", "type": "DATE"}, {"text": "the Access for All 2014", "type": "ORG"}], "keywords": ["nearly 2 million", "last year", "the Access for All 2014"]}
+{"sample_id": "uk_uk_26_16102018_3998480_4010544", "entities": [], "keywords": []}
+{"sample_id": "uk_uk_12_25012024_1232240_1246656", "entities": [], "keywords": []}
+{"sample_id": "uk_uk_26_16102018_62704_81039", "entities": [{"text": "two", "type": "CARDINAL"}], "keywords": ["two"]}
+{"sample_id": "uk_uk_26_16102018_1396240_1408560", "entities": [{"text": "Scotland", "type": "GPE"}, {"text": "the Scottish Government", "type": "ORG"}], "keywords": ["Scotland", "the Scottish Government"]}
+{"sample_id": "uk_uk_12_25012024_2428528_2448359", "entities": [{"text": "last year", "type": "DATE"}, {"text": "UK", "type": "GPE"}, {"text": "UN", "type": "ORG"}, {"text": "next week", "type": "DATE"}, {"text": "New York", "type": "GPE"}], "keywords": ["last year", "UK", "UN", "next week", "New York"]}
+{"sample_id": "uk_uk_9_26102021_2676592_2693072", "entities": [{"text": "11%", "type": "PERCENT"}, {"text": "Wales", "type": "GPE"}, {"text": "Wales", "type": "GPE"}], "keywords": ["11%", "Wales"]}
+{"sample_id": "uk_uk_27_08032016_4764656_4782832", "entities": [], "keywords": []}
+{"sample_id": "uk_uk_9_26102021_3967888_3979697", "entities": [{"text": "Wales", "type": "GPE"}], "keywords": ["Wales"]}
+{"sample_id": "uk_uk_9_26102021_4509168_4526576", "entities": [{"text": "2018-19", "type": "DATE"}, {"text": "Wales", "type": "GPE"}, {"text": "6.1%", "type": "PERCENT"}, {"text": "England", "type": "GPE"}, {"text": "Wales", "type": "GPE"}, {"text": "5.4%", "type": "PERCENT"}, {"text": "England", "type": "GPE"}, {"text": "Wales", "type": "GPE"}, {"text": "Scotland", "type": "GPE"}, {"text": "Network Rail’s", "type": "ORG"}], "keywords": ["2018-19", "Wales", "6.1%", "England", "5.4%", "Scotland", "Network Rail’s"]}
+{"sample_id": "uk_uk_12_25012024_1761936_1773840", "entities": [{"text": "2019", "type": "DATE"}, {"text": "22", "type": "CARDINAL"}], "keywords": ["2019", "22"]}
+{"sample_id": "uk_uk_27_08032016_5392336_5407888", "entities": [{"text": "Jo Cox Absolutely", "type": "PERSON"}, {"text": "Friend", "type": "ORG"}], "keywords": ["Jo Cox Absolutely", "Friend"]}
+{"sample_id": "uk_uk_27_08032016_712576_724896", "entities": [{"text": "the UK Government", "type": "ORG"}, {"text": "England", "type": "GPE"}, {"text": "the Scottish Government", "type": "ORG"}, {"text": "today", "type": "DATE"}], "keywords": ["the UK Government", "England", "the Scottish Government", "today"]}
+{"sample_id": "uk_uk_27_08032016_5381664_5392336", "entities": [], "keywords": []}
+{"sample_id": "uk_uk_27_08032016_4091248_4111191", "entities": [{"text": "as many as 1.9 million", "type": "CARDINAL"}, {"text": "UK", "type": "GPE"}, {"text": "each year", "type": "DATE"}], "keywords": ["as many as 1.9 million", "UK", "each year"]}
+{"sample_id": "uk_uk_27_08032016_5900912_5915408", "entities": [{"text": "NHS England", "type": "ORG"}, {"text": "Jo Cox", "type": "PERSON"}], "keywords": ["NHS England", "Jo Cox"]}
+{"sample_id": "uk_uk_26_16102018_6015136_6032176", "entities": [{"text": "the 2015 to 2019", "type": "DATE"}, {"text": "Government", "type": "ORG"}, {"text": "£47 million", "type": "MONEY"}, {"text": "the 2019 to 2024", "type": "DATE"}], "keywords": ["the 2015 to 2019", "Government", "£47 million", "the 2019 to 2024"]}
+{"sample_id": "uk_uk_12_25012024_6078672_6091183", "entities": [{"text": "Nigeria", "type": "GPE"}, {"text": "UK", "type": "GPE"}], "keywords": ["Nigeria", "UK"]}
+{"sample_id": "uk_uk_9_26102021_871648_890080", "entities": [], "keywords": []}
+{"sample_id": "uk_uk_9_26102021_1330688_1344560", "entities": [{"text": "Peter Hendy", "type": "PERSON"}, {"text": "some months ago", "type": "DATE"}, {"text": "Gentleman", "type": "PERSON"}, {"text": "multi-million", "type": "QUANTITY"}, {"text": "Cambrian", "type": "NORP"}, {"text": "Network Rail", "type": "ORG"}, {"text": "the UK Government", "type": "ORG"}], "keywords": ["Peter Hendy", "some months ago", "Gentleman", "multi-million", "Cambrian", "Network Rail", "the UK Government"]}
+{"sample_id": "uk_uk_26_16102018_3521648_3534591", "entities": [{"text": "The National Audit Office", "type": "ORG"}, {"text": "the other day", "type": "DATE"}], "keywords": ["The National Audit Office", "the other day"]}
+{"sample_id": "uk_uk_26_16102018_1538080_1555264", "entities": [{"text": "Scotland", "type": "GPE"}, {"text": "Four", "type": "CARDINAL"}, {"text": "Scotland", "type": "GPE"}, {"text": "Glasgow", "type": "GPE"}, {"text": "Edinburgh", "type": "GPE"}], "keywords": ["Scotland", "Four", "Glasgow", "Edinburgh"]}
+{"sample_id": "uk_uk_27_08032016_4362175_4374432", "entities": [{"text": "today", "type": "DATE"}, {"text": "UK", "type": "GPE"}, {"text": "each year", "type": "DATE"}], "keywords": ["today", "UK", "each year"]}
+{"sample_id": "uk_uk_26_16102018_1489984_1505360", "entities": [{"text": "the Scottish Government", "type": "ORG"}], "keywords": ["the Scottish Government"]}
+{"sample_id": "uk_uk_12_25012024_4959920_4970943", "entities": [{"text": "APPG", "type": "ORG"}], "keywords": ["APPG"]}
+{"sample_id": "uk_uk_27_08032016_3154096_3171376", "entities": [{"text": "the United Kingdom", "type": "GPE"}, {"text": "Roger", "type": "PERSON"}], "keywords": ["the United Kingdom", "Roger"]}
+{"sample_id": "uk_uk_12_25012024_5811951_5831120", "entities": [{"text": "North East Cheshire", "type": "LOC"}, {"text": "Pip Mosscrop", "type": "PERSON"}], "keywords": ["North East Cheshire", "Pip Mosscrop"]}
+{"sample_id": "uk_uk_12_25012024_3123024_3142176", "entities": [{"text": "one", "type": "CARDINAL"}, {"text": "One", "type": "CARDINAL"}, {"text": "Sikh", "type": "PERSON"}], "keywords": ["one", "One", "Sikh"]}
+{"sample_id": "uk_uk_26_16102018_5323376_5337392", "entities": [], "keywords": []}
+{"sample_id": "uk_uk_27_08032016_1420368_1431168", "entities": [{"text": "the United Kingdom of Great Britain", "type": "GPE"}, {"text": "Northern Ireland", "type": "GPE"}, {"text": "the Republic of Ireland", "type": "GPE"}, {"text": "one", "type": "CARDINAL"}], "keywords": ["the United Kingdom of Great Britain", "Northern Ireland", "the Republic of Ireland", "one"]}
+{"sample_id": "uk_uk_26_16102018_1505360_1522672", "entities": [], "keywords": []}
+{"sample_id": "uk_uk_26_16102018_3870352_3882895", "entities": [{"text": "Lothian", "type": "GPE"}, {"text": "Fife", "type": "GPE"}, {"text": "Aberdeen", "type": "GPE"}, {"text": "Glasgow", "type": "GPE"}], "keywords": ["Lothian", "Fife", "Aberdeen", "Glasgow"]}
+{"sample_id": "uk_uk_9_26102021_3585360_3597055", "entities": [{"text": "the Department for Transport’s", "type": "ORG"}, {"text": "Wales", "type": "GPE"}, {"text": "Labour Government", "type": "ORG"}], "keywords": ["the Department for Transport’s", "Wales", "Labour Government"]}
+{"sample_id": "uk_uk_12_25012024_3024464_3042544", "entities": [{"text": "Pakistan", "type": "GPE"}, {"text": "Ahmadiyya", "type": "ORG"}, {"text": "the past year alone", "type": "DATE"}, {"text": "42", "type": "CARDINAL"}, {"text": "Sikhs", "type": "NORP"}, {"text": "Pakistan", "type": "GPE"}, {"text": "Sikhs", "type": "NORP"}], "keywords": ["Pakistan", "Ahmadiyya", "the past year alone", "42", "Sikhs"]}
+{"sample_id": "uk_uk_27_08032016_2213376_2223600", "entities": [{"text": "Hamilton West", "type": "PERSON"}, {"text": "SNP", "type": "ORG"}, {"text": "Roger", "type": "PERSON"}], "keywords": ["Hamilton West", "SNP", "Roger"]}
+{"sample_id": "uk_uk_26_16102018_671872_688112", "entities": [{"text": "Dump the Scales", "type": "WORK_OF_ART"}, {"text": "Government", "type": "ORG"}, {"text": "clinicians", "type": "NORP"}], "keywords": ["Dump the Scales", "Government", "clinicians"]}
+{"sample_id": "uk_uk_9_26102021_6603441_6620496", "entities": [{"text": "2015", "type": "DATE"}, {"text": "2019-20", "type": "DATE"}], "keywords": ["2015", "2019-20"]}
+{"sample_id": "uk_uk_12_25012024_3586736_3599312", "entities": [{"text": "North Korea", "type": "GPE"}, {"text": "1", "type": "CARDINAL"}, {"text": "Christians", "type": "NORP"}], "keywords": ["North Korea", "1", "Christians"]}
+{"sample_id": "uk_uk_9_26102021_1563552_1577488", "entities": [{"text": "Wales", "type": "ORG"}, {"text": "Crewe", "type": "GPE"}, {"text": "Wales", "type": "PRODUCT"}], "keywords": ["Wales", "Crewe"]}
+{"sample_id": "uk_uk_26_16102018_6815728_6834848", "entities": [{"text": "hon", "type": "ORG"}, {"text": "Battersea", "type": "PERSON"}, {"text": "Lady", "type": "PERSON"}, {"text": "Government", "type": "ORG"}], "keywords": ["hon", "Battersea", "Lady", "Government"]}
+{"sample_id": "uk_uk_26_16102018_6531463_6546512", "entities": [{"text": "Clapham Junction", "type": "ORG"}, {"text": "recent years", "type": "DATE"}, {"text": "300", "type": "MONEY"}], "keywords": ["Clapham Junction", "recent years", "300"]}
+{"sample_id": "uk_uk_9_26102021_1802543_1822199", "entities": [{"text": "approximately £108 billion", "type": "MONEY"}, {"text": "Wales", "type": "ORG"}, {"text": "roughly £5 billion", "type": "MONEY"}, {"text": "England", "type": "GPE"}], "keywords": ["approximately £108 billion", "Wales", "roughly £5 billion", "England"]}
+{"sample_id": "uk_uk_12_25012024_3669504_3681760", "entities": [{"text": "article 9", "type": "LAW"}, {"text": "European", "type": "NORP"}, {"text": "SNP", "type": "ORG"}], "keywords": ["article 9", "European", "SNP"]}
+{"sample_id": "uk_uk_12_25012024_5603296_5616736", "entities": [{"text": "hon", "type": "ORG"}, {"text": "Strangford", "type": "ORG"}, {"text": "British", "type": "NORP"}, {"text": "Islamabad", "type": "GPE"}, {"text": "Christian", "type": "NORP"}], "keywords": ["hon", "Strangford", "British", "Islamabad", "Christian"]}
+{"sample_id": "uk_uk_27_08032016_2086528_2098112", "entities": [], "keywords": []}
+{"sample_id": "uk_uk_12_25012024_119455_136224", "entities": [{"text": "Parliament", "type": "ORG"}, {"text": "annual", "type": "DATE"}, {"text": "year", "type": "DATE"}, {"text": "last week", "type": "DATE"}, {"text": "Parliament", "type": "ORG"}, {"text": "just under 100", "type": "CARDINAL"}, {"text": "Parliament", "type": "ORG"}], "keywords": ["Parliament", "annual", "year", "last week", "just under 100"]}
+{"sample_id": "uk_uk_27_08032016_2348592_2359248", "entities": [{"text": "the UK Government", "type": "ORG"}], "keywords": ["the UK Government"]}
+{"sample_id": "uk_uk_9_26102021_6289712_6299952", "entities": [{"text": "Bexley Council", "type": "ORG"}, {"text": "2020", "type": "DATE"}], "keywords": ["Bexley Council", "2020"]}
+{"sample_id": "uk_uk_12_25012024_2479952_2490113", "entities": [{"text": "White Paper", "type": "ORG"}], "keywords": ["White Paper"]}
+{"sample_id": "uk_uk_27_08032016_509087_527040", "entities": [{"text": "no more than six", "type": "CARDINAL"}, {"text": "the Kennel Club’s", "type": "ORG"}, {"text": "no more than four", "type": "CARDINAL"}, {"text": "The Kennel Club", "type": "ORG"}, {"text": "one", "type": "CARDINAL"}, {"text": "five", "type": "CARDINAL"}, {"text": "five months old", "type": "DATE"}], "keywords": ["no more than six", "the Kennel Club’s", "no more than four", "The Kennel Club", "one", "five", "five months old"]}
+{"sample_id": "uk_uk_26_16102018_4515904_4532160", "entities": [{"text": "December 2017", "type": "DATE"}, {"text": "the Parliamentary and Health Service Ombudsman", "type": "ORG"}, {"text": "19-year-old", "type": "DATE"}, {"text": "Averil Hart", "type": "ORG"}], "keywords": ["December 2017", "the Parliamentary and Health Service Ombudsman", "19-year-old", "Averil Hart"]}
+{"sample_id": "uk_uk_12_25012024_4488769_4505968", "entities": [{"text": "Sudan", "type": "GPE"}, {"text": "recent months", "type": "DATE"}], "keywords": ["Sudan", "recent months"]}
+{"sample_id": "uk_uk_27_08032016_2604585_2623808", "entities": [{"text": "5,000", "type": "MONEY"}], "keywords": ["5,000"]}
+{"sample_id": "uk_uk_9_26102021_5606752_5621984", "entities": [], "keywords": []}
+{"sample_id": "uk_uk_9_26102021_6441760_6452073", "entities": [{"text": "43.7%", "type": "PERCENT"}], "keywords": ["43.7%"]}
+{"sample_id": "uk_uk_27_08032016_462529_476944", "entities": [], "keywords": []}
+{"sample_id": "uk_uk_26_16102018_5769559_5788458", "entities": [], "keywords": []}
+{"sample_id": "uk_uk_26_16102018_3860272_3870352", "entities": [{"text": "West Lothian", "type": "NORP"}, {"text": "Glasgow", "type": "GPE"}], "keywords": ["West Lothian", "Glasgow"]}
+{"sample_id": "uk_uk_27_08032016_1407849_1420368", "entities": [], "keywords": []}
+{"sample_id": "uk_uk_9_26102021_4226464_4238480", "entities": [{"text": "Wales", "type": "GPE"}, {"text": "UK", "type": "GPE"}], "keywords": ["Wales", "UK"]}
+{"sample_id": "uk_uk_26_16102018_5367536_5378192", "entities": [], "keywords": []}
+{"sample_id": "uk_uk_26_16102018_5066639_5082064", "entities": [], "keywords": []}
+{"sample_id": "uk_uk_12_25012024_5200832_5219312", "entities": [{"text": "Friend", "type": "ORG"}, {"text": "Ahmad", "type": "PERSON"}, {"text": "UK", "type": "GPE"}], "keywords": ["Friend", "Ahmad", "UK"]}
+{"sample_id": "uk_uk_9_26102021_4613816_4626559", "entities": [{"text": "the United Kingdom", "type": "GPE"}, {"text": "Wales", "type": "ORG"}], "keywords": ["the United Kingdom", "Wales"]}
+{"sample_id": "uk_uk_27_08032016_2025136_2045104", "entities": [{"text": "2014", "type": "DATE"}, {"text": "The Puppy Smuggling Scandal", "type": "WORK_OF_ART"}, {"text": "UK", "type": "GPE"}, {"text": "Lithuania", "type": "GPE"}, {"text": "Hungary", "type": "GPE"}, {"text": "December 2014", "type": "DATE"}], "keywords": ["2014", "The Puppy Smuggling Scandal", "UK", "Lithuania", "Hungary", "December 2014"]}
+{"sample_id": "uk_uk_26_16102018_2990272_3010015", "entities": [{"text": "the National Institute for Health and Care Excellence", "type": "ORG"}], "keywords": ["the National Institute for Health and Care Excellence"]}
+{"sample_id": "uk_uk_27_08032016_2485984_2504128", "entities": [{"text": "The World Health Organisation", "type": "ORG"}, {"text": "every 15 minutes", "type": "TIME"}, {"text": "40%", "type": "PERCENT"}, {"text": "Some 99%", "type": "PERCENT"}], "keywords": ["The World Health Organisation", "every 15 minutes", "40%", "Some 99%"]}
+{"sample_id": "uk_uk_26_16102018_4532160_4549856", "entities": [{"text": "Averil’s", "type": "ORG"}, {"text": "Averil’s", "type": "ORG"}, {"text": "NHS", "type": "ORG"}], "keywords": ["Averil’s", "NHS"]}
+{"sample_id": "uk_uk_26_16102018_2952608_2972239", "entities": [], "keywords": []}
+{"sample_id": "uk_uk_9_26102021_6837424_6855776", "entities": [{"text": "ill health", "type": "ORG"}, {"text": "Bexley", "type": "GPE"}], "keywords": ["ill health", "Bexley"]}
+{"sample_id": "uk_uk_26_16102018_4752320_4768064", "entities": [{"text": "NHS", "type": "ORG"}], "keywords": ["NHS"]}
+{"sample_id": "uk_uk_9_26102021_4755536_4771936", "entities": [{"text": "Wales", "type": "GPE"}, {"text": "HS2", "type": "PERSON"}, {"text": "another £5 billion", "type": "MONEY"}], "keywords": ["Wales", "HS2", "another £5 billion"]}
+{"sample_id": "uk_uk_12_25012024_939632_957776", "entities": [{"text": "Christmas day", "type": "DATE"}, {"text": "Nigeria", "type": "GPE"}, {"text": "Fulani", "type": "NORP"}, {"text": "Christian", "type": "NORP"}, {"text": "Twenty-fivevillageswereattacked;160people", "type": "CARDINAL"}], "keywords": ["Christmas day", "Nigeria", "Fulani", "Christian", "Twenty-fivevillageswereattacked;160people"]}
+{"sample_id": "uk_uk_26_16102018_2427792_2444800", "entities": [{"text": "NHS", "type": "ORG"}], "keywords": ["NHS"]}
+{"sample_id": "uk_uk_12_25012024_1078528_1092368", "entities": [{"text": "the Jubilee Room", "type": "FAC"}, {"text": "Dominic", "type": "ORG"}], "keywords": ["the Jubilee Room", "Dominic"]}
+{"sample_id": "uk_uk_27_08032016_1681184_1693024", "entities": [{"text": "Jack Russell", "type": "PERSON"}], "keywords": ["Jack Russell"]}
+{"sample_id": "uk_uk_27_08032016_6088384_6099584", "entities": [{"text": "Batley", "type": "ORG"}, {"text": "Kirklees", "type": "ORG"}], "keywords": ["Batley", "Kirklees"]}
+{"sample_id": "uk_uk_26_16102018_1118800_1137536", "entities": [], "keywords": []}
+{"sample_id": "uk_uk_27_08032016_3515568_3527744", "entities": [{"text": "Parvovirus", "type": "PRODUCT"}], "keywords": ["Parvovirus"]}
+{"sample_id": "uk_uk_26_16102018_5749744_5769559", "entities": [], "keywords": []}
+{"sample_id": "uk_uk_9_26102021_4827456_4844943", "entities": [{"text": "hon", "type": "ORG"}], "keywords": ["hon"]}
+{"sample_id": "uk_uk_9_26102021_4264544_4283680", "entities": [{"text": "the Welsh Government", "type": "ORG"}, {"text": "the Welsh Government", "type": "ORG"}, {"text": "Welsh", "type": "PERSON"}], "keywords": ["the Welsh Government", "Welsh"]}
+{"sample_id": "uk_uk_9_26102021_5043072_5059360", "entities": [{"text": "Crewe", "type": "GPE"}, {"text": "west coast", "type": "LOC"}, {"text": "west coast", "type": "LOC"}, {"text": "UK", "type": "GPE"}], "keywords": ["Crewe", "west coast", "UK"]}
+{"sample_id": "uk_uk_27_08032016_586432_601904", "entities": [{"text": "Assemblies", "type": "ORG"}], "keywords": ["Assemblies"]}
+{"sample_id": "uk_uk_27_08032016_3171376_3184768", "entities": [{"text": "Dr Cameron", "type": "PERSON"}, {"text": "a few minutes", "type": "TIME"}, {"text": "10:23:00", "type": "TIME"}], "keywords": ["Dr Cameron", "a few minutes", "10:23:00"]}
+{"sample_id": "uk_uk_9_26102021_5710368_5724768", "entities": [{"text": "Government", "type": "ORG"}], "keywords": ["Government"]}
+{"sample_id": "uk_uk_12_25012024_4198960_4215168", "entities": [], "keywords": []}
+{"sample_id": "uk_uk_9_26102021_1477248_1487344", "entities": [{"text": "UK", "type": "GPE"}, {"text": "UK Government", "type": "ORG"}], "keywords": ["UK", "UK Government"]}
+{"sample_id": "uk_uk_27_08032016_476944_493984", "entities": [{"text": "Where’s Mum", "type": "WORK_OF_ART"}], "keywords": ["Where’s Mum"]}
+{"sample_id": "uk_uk_27_08032016_5494112_5512096", "entities": [{"text": "61%", "type": "PERCENT"}, {"text": "National Autistic Society", "type": "ORG"}], "keywords": ["61%", "National Autistic Society"]}
+{"sample_id": "uk_uk_27_08032016_3864015_3875392", "entities": [], "keywords": []}
+{"sample_id": "uk_uk_12_25012024_1482784_1499904", "entities": [{"text": "October 2022 to seven years", "type": "DATE"}, {"text": "Christian", "type": "NORP"}], "keywords": ["October 2022 to seven years", "Christian"]}
+{"sample_id": "uk_uk_9_26102021_5937248_5952320", "entities": [{"text": "Bexley", "type": "GPE"}], "keywords": ["Bexley"]}
+{"sample_id": "uk_uk_26_16102018_2218496_2228649", "entities": [], "keywords": []}
+{"sample_id": "uk_uk_9_26102021_2387920_2405680", "entities": [{"text": "Wales", "type": "PERSON"}, {"text": "Welsh", "type": "PERSON"}, {"text": "British", "type": "NORP"}, {"text": "United Kingdom", "type": "GPE"}], "keywords": ["Wales", "Welsh", "British", "United Kingdom"]}
+{"sample_id": "uk_uk_27_08032016_678464_694016", "entities": [{"text": "UK", "type": "GPE"}], "keywords": ["UK"]}
+{"sample_id": "uk_uk_27_08032016_1111088_1130112", "entities": [{"text": "two years ago", "type": "DATE"}, {"text": "UK", "type": "GPE"}], "keywords": ["two years ago", "UK"]}
+{"sample_id": "uk_uk_9_26102021_4672512_4691312", "entities": [{"text": "Wales", "type": "GPE"}, {"text": "England", "type": "GPE"}, {"text": "Pendle", "type": "ORG"}], "keywords": ["Wales", "England", "Pendle"]}
+{"sample_id": "uk_uk_9_26102021_3377120_3391392", "entities": [{"text": "HS2", "type": "PERSON"}, {"text": "Wales", "type": "GPE"}, {"text": "HS2", "type": "PERSON"}, {"text": "England", "type": "GPE"}, {"text": "Barnett", "type": "PERSON"}, {"text": "Wales", "type": "GPE"}], "keywords": ["HS2", "Wales", "England", "Barnett"]}
+{"sample_id": "uk_uk_9_26102021_1954960_1973520", "entities": [{"text": "Treasury", "type": "ORG"}, {"text": "HS2", "type": "PERSON"}, {"text": "Barnett", "type": "PERSON"}, {"text": "Wales", "type": "GPE"}], "keywords": ["Treasury", "HS2", "Barnett", "Wales"]}
+{"sample_id": "uk_uk_12_25012024_2902256_2917504", "entities": [{"text": "Ahmadpur Sial", "type": "PERSON"}, {"text": "Hindu", "type": "NORP"}, {"text": "more than a century", "type": "DATE"}, {"text": "Hinduism", "type": "GPE"}, {"text": "Pakistan", "type": "GPE"}], "keywords": ["Ahmadpur Sial", "Hindu", "more than a century", "Hinduism", "Pakistan"]}
+{"sample_id": "uk_uk_27_08032016_5740080_5751968", "entities": [{"text": "today", "type": "DATE"}, {"text": "Batley", "type": "ORG"}], "keywords": ["today", "Batley"]}
+{"sample_id": "uk_uk_27_08032016_438767_452368", "entities": [], "keywords": []}
+{"sample_id": "uk_uk_9_26102021_3844144_3858112", "entities": [{"text": "Wales", "type": "GPE"}, {"text": "Wales", "type": "GPE"}, {"text": "the United Kingdom", "type": "GPE"}, {"text": "British", "type": "NORP"}, {"text": "Barnettised", "type": "PERSON"}, {"text": "Dhesi", "type": "PERSON"}], "keywords": ["Wales", "the United Kingdom", "British", "Barnettised", "Dhesi"]}
+{"sample_id": "uk_uk_27_08032016_2581520_2594399", "entities": [{"text": "Dogs Trust", "type": "ORG"}, {"text": "Kent", "type": "PERSON"}], "keywords": ["Dogs Trust", "Kent"]}
+{"sample_id": "uk_uk_27_08032016_2396848_2413056", "entities": [], "keywords": []}
+{"sample_id": "uk_uk_27_08032016_5915408_5931072", "entities": [{"text": "Batley", "type": "ORG"}], "keywords": ["Batley"]}
+{"sample_id": "uk_uk_27_08032016_4181937_4201472", "entities": [{"text": "One", "type": "CARDINAL"}], "keywords": ["One"]}
+{"sample_id": "uk_uk_12_25012024_338736_357136", "entities": [{"text": "Christians", "type": "NORP"}], "keywords": ["Christians"]}
+{"sample_id": "uk_uk_26_16102018_30720_46304", "entities": [{"text": "at least one", "type": "CARDINAL"}, {"text": "one", "type": "CARDINAL"}], "keywords": ["at least one", "one"]}
+{"sample_id": "uk_uk_27_08032016_112071_125168", "entities": [{"text": "three", "type": "CARDINAL"}], "keywords": ["three"]}
+{"sample_id": "uk_uk_12_25012024_2980736_2991984", "entities": [{"text": "Ahmadi Muslims", "type": "PERSON"}, {"text": "Muslims", "type": "NORP"}, {"text": "Pakistan", "type": "GPE"}], "keywords": ["Ahmadi Muslims", "Muslims", "Pakistan"]}
+{"sample_id": "uk_uk_26_16102018_5638752_5656128", "entities": [{"text": "Battersea Park", "type": "PERSON"}, {"text": "Queenstown Road", "type": "FAC"}, {"text": "Queenstown", "type": "GPE"}], "keywords": ["Battersea Park", "Queenstown Road", "Queenstown"]}
+{"sample_id": "uk_uk_12_25012024_2040848_2056800", "entities": [{"text": "four", "type": "CARDINAL"}, {"text": "four", "type": "CARDINAL"}], "keywords": ["four"]}
+{"sample_id": "uk_uk_27_08032016_5784144_5801808", "entities": [{"text": "2,500", "type": "MONEY"}], "keywords": ["2,500"]}
+{"sample_id": "uk_uk_27_08032016_1076976_1093967", "entities": [{"text": "European Union", "type": "ORG"}], "keywords": ["European Union"]}
+{"sample_id": "uk_uk_12_25012024_2056800_2072895", "entities": [{"text": "October", "type": "DATE"}, {"text": "24-hour", "type": "TIME"}], "keywords": ["October", "24-hour"]}
+{"sample_id": "uk_uk_12_25012024_4319392_4331760", "entities": [{"text": "Sudan", "type": "GPE"}], "keywords": ["Sudan"]}
+{"sample_id": "uk_uk_27_08032016_3715888_3730464", "entities": [{"text": "Scotland", "type": "GPE"}, {"text": "6 April this year", "type": "DATE"}, {"text": "Scotland", "type": "GPE"}], "keywords": ["Scotland", "6 April this year"]}
+{"sample_id": "uk_uk_9_26102021_3315567_3328656", "entities": [{"text": "HS2 as England", "type": "WORK_OF_ART"}], "keywords": ["HS2 as England"]}
+{"sample_id": "uk_uk_27_08032016_3671663_3688960", "entities": [{"text": "The Royal Society for the Prevention of Cruelty", "type": "ORG"}, {"text": "between 700,000 and 1.9 million", "type": "CARDINAL"}, {"text": "UK", "type": "GPE"}, {"text": "each year", "type": "DATE"}, {"text": "more than £2 million", "type": "MONEY"}, {"text": "annually", "type": "DATE"}], "keywords": ["The Royal Society for the Prevention of Cruelty", "between 700,000 and 1.9 million", "UK", "each year", "more than £2 million", "annually"]}
+{"sample_id": "uk_uk_9_26102021_4741888_4755536", "entities": [], "keywords": []}
+{"sample_id": "uk_uk_12_25012024_747904_760048", "entities": [{"text": "Stasis", "type": "ORG"}], "keywords": ["Stasis"]}
+{"sample_id": "uk_uk_12_25012024_1340512_1359504", "entities": [{"text": "2024", "type": "CARDINAL"}, {"text": "South America", "type": "LOC"}, {"text": "Nicaragua", "type": "GPE"}, {"text": "Cuba", "type": "GPE"}, {"text": "Nicaragua", "type": "GPE"}, {"text": "the last year", "type": "DATE"}, {"text": "the Catholic Church", "type": "ORG"}], "keywords": ["2024", "South America", "Nicaragua", "Cuba", "the last year", "the Catholic Church"]}
+{"sample_id": "uk_uk_12_25012024_4259104_4272400", "entities": [{"text": "2023", "type": "DATE"}, {"text": "Muslim", "type": "NORP"}, {"text": "Nigeria", "type": "GPE"}, {"text": "Kaduna", "type": "GPE"}], "keywords": ["2023", "Muslim", "Nigeria", "Kaduna"]}
+{"sample_id": "uk_uk_27_08032016_2623808_2635232", "entities": [{"text": "May", "type": "DATE"}, {"text": "Dogs Trust", "type": "ORG"}], "keywords": ["May", "Dogs Trust"]}
+{"sample_id": "uk_uk_26_16102018_6766943_6786335", "entities": [], "keywords": []}
+{"sample_id": "uk_uk_27_08032016_3630816_3644864", "entities": [], "keywords": []}
+{"sample_id": "uk_uk_9_26102021_3485632_3499760", "entities": [], "keywords": []}
+{"sample_id": "uk_uk_27_08032016_4441600_4456752", "entities": [], "keywords": []}
+{"sample_id": "uk_uk_12_25012024_847488_866671", "entities": [{"text": "hundreds", "type": "CARDINAL"}, {"text": "Hindus", "type": "NORP"}, {"text": "Sikhs", "type": "NORP"}, {"text": "Christians", "type": "NORP"}, {"text": "12", "type": "CARDINAL"}], "keywords": ["hundreds", "Hindus", "Sikhs", "Christians", "12"]}
+{"sample_id": "uk_uk_27_08032016_3810863_3822000", "entities": [{"text": "UK", "type": "GPE"}], "keywords": ["UK"]}
+{"sample_id": "uk_uk_9_26102021_5667630_5680272", "entities": [{"text": "Bexley Council", "type": "ORG"}, {"text": "Bexley", "type": "GPE"}], "keywords": ["Bexley Council", "Bexley"]}
+{"sample_id": "uk_uk_27_08032016_3485120_3500048", "entities": [], "keywords": []}
+{"sample_id": "uk_uk_27_08032016_1383232_1397760", "entities": [{"text": "Belfast East", "type": "ORG"}, {"text": "about a year ago", "type": "DATE"}, {"text": "Northern Ireland", "type": "GPE"}, {"text": "zero", "type": "CARDINAL"}], "keywords": ["Belfast East", "about a year ago", "Northern Ireland", "zero"]}
+{"sample_id": "uk_uk_12_25012024_4673296_4684305", "entities": [{"text": "Eritrea", "type": "GPE"}], "keywords": ["Eritrea"]}
+{"sample_id": "uk_uk_12_25012024_4423296_4440992", "entities": [{"text": "Wad Madani", "type": "PERSON"}, {"text": "the Rapid Support Forces", "type": "ORG"}, {"text": "one", "type": "CARDINAL"}, {"text": "Sudan", "type": "GPE"}], "keywords": ["Wad Madani", "the Rapid Support Forces", "one", "Sudan"]}
+{"sample_id": "uk_uk_27_08032016_4579760_4599760", "entities": [{"text": "Home Office", "type": "ORG"}, {"text": "1999", "type": "DATE"}, {"text": "five", "type": "CARDINAL"}, {"text": "2014", "type": "DATE"}], "keywords": ["Home Office", "1999", "five", "2014"]}
+{"sample_id": "uk_uk_12_25012024_4368031_4384512", "entities": [{"text": "Sudan", "type": "GPE"}, {"text": "Sudanese", "type": "NORP"}], "keywords": ["Sudan", "Sudanese"]}
+{"sample_id": "uk_uk_27_08032016_2359248_2378919", "entities": [{"text": "today", "type": "DATE"}], "keywords": ["today"]}
+{"sample_id": "uk_uk_26_16102018_6561168_6573840", "entities": [{"text": "annual", "type": "DATE"}], "keywords": ["annual"]}
+{"sample_id": "uk_uk_9_26102021_6142608_6161712", "entities": [{"text": "30%", "type": "PERCENT"}, {"text": "Bexley", "type": "GPE"}, {"text": "the age of 25", "type": "DATE"}, {"text": "Bexley", "type": "GPE"}, {"text": "fourth", "type": "ORDINAL"}, {"text": "65", "type": "DATE"}, {"text": "London", "type": "GPE"}, {"text": "16.5%", "type": "PERCENT"}, {"text": "21.8%", "type": "PERCENT"}, {"text": "2050", "type": "DATE"}], "keywords": ["30%", "Bexley", "the age of 25", "fourth", "65", "London", "16.5%", "21.8%", "2050"]}
+{"sample_id": "uk_uk_27_08032016_2315984_2329152", "entities": [], "keywords": []}
+{"sample_id": "uk_uk_26_16102018_3171932_3186080", "entities": [{"text": "BMI", "type": "ORG"}], "keywords": ["BMI"]}
+{"sample_id": "uk_uk_26_16102018_5625696_5638752", "entities": [{"text": "two", "type": "CARDINAL"}, {"text": "Battersea", "type": "GPE"}, {"text": "Nine", "type": "CARDINAL"}, {"text": "Battersea Power Station", "type": "ORG"}], "keywords": ["two", "Battersea", "Nine", "Battersea Power Station"]}
+{"sample_id": "uk_uk_27_08032016_3833840_3844320", "entities": [{"text": "thousands", "type": "CARDINAL"}], "keywords": ["thousands"]}
+{"sample_id": "uk_uk_26_16102018_4829407_4844320", "entities": [{"text": "hon", "type": "ORG"}, {"text": "Dewsbury", "type": "ORG"}, {"text": "Paula Sherriff", "type": "PERSON"}], "keywords": ["hon", "Dewsbury", "Paula Sherriff"]}
+{"sample_id": "uk_uk_27_08032016_5951072_5970448", "entities": [{"text": "two years", "type": "DATE"}, {"text": "half", "type": "CARDINAL"}, {"text": "Public Health England", "type": "ORG"}, {"text": "first", "type": "ORDINAL"}], "keywords": ["two years", "half", "Public Health England", "first"]}
+{"sample_id": "uk_uk_26_16102018_444176_456464", "entities": [{"text": "the age of 13", "type": "DATE"}, {"text": "Lorna", "type": "PRODUCT"}], "keywords": ["the age of 13", "Lorna"]}
+{"sample_id": "uk_uk_12_25012024_5458192_5473120", "entities": [{"text": "one", "type": "CARDINAL"}, {"text": "Christians", "type": "NORP"}, {"text": "May 2023", "type": "DATE"}, {"text": "IRFBA", "type": "ORG"}], "keywords": ["one", "Christians", "May 2023", "IRFBA"]}
+{"sample_id": "uk_uk_12_25012024_5219312_5232624", "entities": [{"text": "47", "type": "CARDINAL"}, {"text": "FORB", "type": "ORG"}], "keywords": ["47", "FORB"]}
+{"sample_id": "uk_uk_26_16102018_5483184_5500128", "entities": [{"text": "four", "type": "CARDINAL"}, {"text": "Clapham Junction", "type": "PERSON"}, {"text": "more than 27 million", "type": "CARDINAL"}, {"text": "last year", "type": "DATE"}], "keywords": ["four", "Clapham Junction", "more than 27 million", "last year"]}
+{"sample_id": "uk_uk_12_25012024_2014848_2028704", "entities": [], "keywords": []}
+{"sample_id": "uk_uk_26_16102018_638384_654816", "entities": [], "keywords": []}
+{"sample_id": "uk_uk_12_25012024_5043840_5058592", "entities": [], "keywords": []}
+{"sample_id": "uk_uk_26_16102018_6155632_6166943", "entities": [], "keywords": []}
+{"sample_id": "uk_uk_27_08032016_5202048_5212736", "entities": [{"text": "UK", "type": "GPE"}], "keywords": ["UK"]}
+{"sample_id": "uk_uk_27_08032016_1056976_1076976", "entities": [], "keywords": []}
+{"sample_id": "uk_uk_9_26102021_6414288_6426992", "entities": [{"text": "only one", "type": "CARDINAL"}], "keywords": ["only one"]}
+{"sample_id": "uk_uk_26_16102018_5584719_5598559", "entities": [{"text": "20th", "type": "ORDINAL"}, {"text": "Wessex", "type": "GPE"}, {"text": "4 million", "type": "CARDINAL"}, {"text": "last year", "type": "DATE"}], "keywords": ["20th", "Wessex", "4 million", "last year"]}
+{"sample_id": "uk_uk_12_25012024_2670368_2688783", "entities": [], "keywords": []}
+{"sample_id": "uk_uk_27_08032016_5351504_5366960", "entities": [], "keywords": []}
+{"sample_id": "uk_uk_12_25012024_4552816_4563312", "entities": [{"text": "India", "type": "GPE"}, {"text": "Indian", "type": "NORP"}, {"text": "last summer", "type": "DATE"}], "keywords": ["India", "Indian", "last summer"]}
+{"sample_id": "uk_uk_27_08032016_3228272_3242528", "entities": [], "keywords": []}
+{"sample_id": "uk_uk_9_26102021_5162624_5179232", "entities": [{"text": "the past two years", "type": "DATE"}, {"text": "10.56 am", "type": "QUANTITY"}], "keywords": ["the past two years", "10.56 am"]}
+{"sample_id": "uk_uk_12_25012024_707248_720415", "entities": [{"text": "a few years ago", "type": "DATE"}], "keywords": ["a few years ago"]}
+{"sample_id": "uk_uk_9_26102021_5084752_5101904", "entities": [{"text": "Scotland", "type": "GPE"}, {"text": "the Department for Transport", "type": "ORG"}, {"text": "England", "type": "GPE"}, {"text": "Wales", "type": "GPE"}, {"text": "Wales", "type": "GPE"}, {"text": "Barnett", "type": "PERSON"}, {"text": "the Welsh Government", "type": "ORG"}, {"text": "England", "type": "GPE"}], "keywords": ["Scotland", "the Department for Transport", "England", "Wales", "Barnett", "the Welsh Government"]}
+{"sample_id": "uk_uk_26_16102018_4802864_4815104", "entities": [], "keywords": []}
+{"sample_id": "uk_uk_9_26102021_5578048_5590048", "entities": [{"text": "Bexley", "type": "GPE"}, {"text": "Bexley", "type": "GPE"}], "keywords": ["Bexley"]}
+{"sample_id": "uk_uk_9_26102021_6009329_6019649", "entities": [{"text": "the Department of Health and Social Care", "type": "ORG"}, {"text": "the Ministry of Housing, Communities and Local Government", "type": "ORG"}], "keywords": ["the Department of Health and Social Care", "the Ministry of Housing, Communities and Local Government"]}
+{"sample_id": "uk_uk_27_08032016_2291456_2301513", "entities": [{"text": "the first eight weeks", "type": "DATE"}], "keywords": ["the first eight weeks"]}
+{"sample_id": "uk_uk_9_26102021_4816992_4827456", "entities": [{"text": "two", "type": "CARDINAL"}, {"text": "Wales", "type": "GPE"}], "keywords": ["two", "Wales"]}
+{"sample_id": "uk_uk_12_25012024_3815152_3829344", "entities": [{"text": "first", "type": "ORDINAL"}, {"text": "Westminster", "type": "GPE"}], "keywords": ["first", "Westminster"]}
+{"sample_id": "uk_uk_12_25012024_5170335_5183664", "entities": [{"text": "Denmark", "type": "GPE"}], "keywords": ["Denmark"]}
+{"sample_id": "uk_uk_27_08032016_661312_678464", "entities": [{"text": "EU", "type": "ORG"}], "keywords": ["EU"]}
+{"sample_id": "uk_uk_12_25012024_557344_572496", "entities": [{"text": "night", "type": "TIME"}], "keywords": ["night"]}
+{"sample_id": "uk_uk_12_25012024_5303327_5315616", "entities": [], "keywords": []}
