@@ -22,6 +22,10 @@ FIXTURE_UTTS = [
 def make_kaldi_fixture(root: Path, sr: int = 22050) -> Path:
     """Write a Kaldi-style dir (wav.scp, text, utt2spk) with sine tones at 22.05 kHz,
     so resampling to 16 kHz is exercised."""
+    # ``wav.scp`` may be read from a different working directory (for example by
+    # config/pilot_fixture.yaml).  Store absolute paths so the adapter does not
+    # resolve an already-rooted relative path a second time.
+    root = root.resolve()
     wav_dir = root / "wav"
     wav_dir.mkdir(parents=True, exist_ok=True)
     scp, text, spk = [], [], []
