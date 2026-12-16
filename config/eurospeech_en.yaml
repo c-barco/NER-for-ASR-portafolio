@@ -1,4 +1,4 @@
-run_name: eurospeech_en_test_baseline
+run_name: eurospeech_en_test_clean
 mode: pilot
 context_mode: none
 dataset:
@@ -27,6 +27,17 @@ model:
   language: en
   max_new_tokens: 200
   batch_size: 1
+clean_dataset:
+  # scripts/build_clean_dataset.py: pool = rows + reserve clips in the seeded order.
+  # Flagged clips are reviewed by listening; dropped clips are replaced by the next
+  # pool clips, so the dataset is always the first `rows` clips that were kept.
+  rows: 1000            # clean clips per language (Step 2 parquet)
+  reserve: 200          # fixed extra clips that replace dropped ones
+  eval_rows: 250        # first 250 clean clips = evaluation set (Steps 2-5)
+  max_scan_items: 2000  # stream items scanned to find rows + reserve eligible clips
+  max_cer: 0.30         # flag when the reference differs this much from both ASR outputs
+  length_ratio: 1.5     # flag when Granite hears this much more speech than the reference has
+  min_length_gap_chars: 30
 deliverable:
   candidate_limit_per_language: 1200
   rows_per_language: 1000

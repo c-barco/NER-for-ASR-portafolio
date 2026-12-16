@@ -531,6 +531,28 @@ def export_step2_eurospeech_bilingual(
         )
         for language in ("en", "de")
     }
+    return _finish_bilingual(
+        prepared_by_language,
+        output_path=output_path,
+        seed=seed,
+        candidate_limit_per_language=candidate_limit_per_language,
+        rows_per_language=rows_per_language,
+        minimum_rows_per_language=minimum_rows_per_language,
+        overwrite=overwrite,
+    )
+
+
+def _finish_bilingual(
+    prepared_by_language: Mapping[str, _PreparedLanguage],
+    *,
+    output_path: str | Path,
+    seed: int,
+    candidate_limit_per_language: int,
+    rows_per_language: int,
+    minimum_rows_per_language: int,
+    overwrite: bool,
+) -> tuple[Path, BilingualDeliverableReport]:
+    """Combine two prepared languages, shuffle, write, reload-validate and report."""
     rows = [
         row
         for language in ("en", "de")
@@ -584,3 +606,64 @@ def export_step2_eurospeech_bilingual(
     )
     return artifact, report
 
+
+def export_step2_from_clean_manifests(
+    records_by_language: Mapping[str, list[AudioRecord]],
+    *,
+    output_path: str | Path,
+    seed: int,
+    rows_per_language: int = DEFAULT_ROWS_PER_LANGUAGE,
+    minimum_rows_per_language: int = MINIMUM_ROWS,
+    source_refs: Mapping[str, str] | None = None,
+    overwrite: bool = False,
+) -> tuple[Path, BilingualDeliverableReport]:
+    """Bilingual Step 2 parquet from the reviewed clean manifests (no reselection).
+
+    Every record is decoded and WAV-validated; a clean manifest must be complete,
+    so an unreadable or out-of-window clip is an error rather than silently
+    replaced. ``source_refs`` maps sample_id to the stable source reference
+    written to the parquet (the manifests hold local cache paths).
+    """
+    if set(records_by_language) != {"en", "de"}:
+        raise ValueError("records_by_language must contain exactly {'en', 'de'}")
+    prepared_by_language = {}
+    for language in ("en", "de"):
+        records = list(records_by_language[language])
+        if len(records) != rows_per_language:
+            raise DeliverableValidationError(
+                f"{language}: clean manifest has {len(records)} rows; expected exactly {rows_per_language}."
+            )
+        prepared = []
+        for record in records:
+            item = _validate_source_audio(record)
+            if not MIN_DURATION_S <= item.duration_seconds <= MAX_DURATION_S:
+                raise DeliverableValidationError(
+                    f"{language}: {record.sample_id} lasts {item.duration_seconds:.2f} s, outside the 2-20 s window"
+                )
+            if source_refs is not None:
+                record.audio_ref = source_refs[record.sample_id]
+            prepared.append(item)
+        splits = {r.source_split or "" for r in records}
+        if len(splits) != 1 or not next(iter(splits)):
+            raise DeliverableValidationError(f"{language}: records must come from exactly one declared split, got {splits}")
+        split = next(iter(splits))
+        if split.lower() in {"train", "training"}:
+            raise DeliverableValidationError(f"{language}: the exam deliverable must use a held-out split, not {split!r}")
+        prepared_by_language[language] = _PreparedLanguage(
+            language=language,
+            selected=prepared,
+            source_split=split,
+            candidates_scanned=len(records),
+            eligible_before_audio_validation=len(records),
+            dropped_unreadable_during_audio_validation=0,
+            selection={"source": "reviewed clean manifest (scripts/build_clean_dataset.py)"},
+        )
+    return _finish_bilingual(
+        prepared_by_language,
+        output_path=output_path,
+        seed=seed,
+        candidate_limit_per_language=rows_per_language,
+        rows_per_language=rows_per_language,
+        minimum_rows_per_language=minimum_rows_per_language,
+        overwrite=overwrite,
+    )

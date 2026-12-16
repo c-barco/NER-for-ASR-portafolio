@@ -76,12 +76,20 @@ def _hf_stream(repo: str, config_name: str | None, cfg: DatasetConfig):
     return ds.cast_column("audio", Audio(decode=False))
 
 
+def eurospeech_ref(cfg: DatasetConfig, sample_id: str) -> str:
+    """Stable source reference of one EuroSpeech utterance."""
+    config_name = cfg.options.get("config_name")
+    return f"hf://disco-eth/EuroSpeech@{cfg.revision}:{config_name}:{cfg.split}:{sample_id}"
+
+
 def iter_hf_eurospeech(cfg: DatasetConfig, sel: SelectionConfig) -> Iterator[AudioRecord]:
     """Stream one EuroSpeech country configuration.
 
     EuroSpeech stores English under the ``uk`` configuration and German under
     ``germany``. Its ``key`` is the stable utterance ID and
-    ``human_transcript`` is the reference. The corpus does not publish a
+    ``human_transcript`` is the reference. ``asr_transcript`` (the corpus'
+    Whisper Turbo alignment output) and its ``cer`` are kept for the
+    reference review in ``reference_check.py``. The corpus does not publish a
     speaker field; ``video_id`` identifies a parliamentary session rather than
     a speaker, so this adapter leaves ``speaker_id`` unset.
 
@@ -114,7 +122,7 @@ def iter_hf_eurospeech(cfg: DatasetConfig, sel: SelectionConfig) -> Iterator[Aud
             continue
         yield AudioRecord(
             sample_id=sample_id,
-            audio_ref=f"hf://disco-eth/EuroSpeech@{cfg.revision}:{config_name}:{cfg.split}:{sample_id}",
+            audio_ref=eurospeech_ref(cfg, sample_id),
             reference_text=str(row.get(text_field) or ""),
             duration_seconds=duration,
             speaker_id=None,
@@ -125,6 +133,8 @@ def iter_hf_eurospeech(cfg: DatasetConfig, sel: SelectionConfig) -> Iterator[Aud
                 f"hf:disco-eth/EuroSpeech/{config_name}/{cfg.split};"
                 f"text_field={text_field};source_language={row.get('language')}"
             ),
+            alignment_asr_text=(str(row["asr_transcript"]) if row.get("asr_transcript") is not None else None),
+            alignment_cer=(float(row["cer"]) if row.get("cer") is not None else None),
             audio_array=audio,
             sampling_rate=16_000,
         )

@@ -55,6 +55,27 @@ class ModelConfig:
 
 
 @dataclass
+class CleanDatasetConfig:
+    """Reviewed dataset build (scripts/build_clean_dataset.py).
+
+    A fixed pool of ``rows + reserve`` clips is taken in the seeded selection
+    order. Clips whose reference looks wrong are flagged for listening; dropped
+    clips are replaced by the next pool clips in order, so the result is always
+    the first ``rows`` clips that were not dropped. The first ``eval_rows`` of
+    those form the evaluation set of Steps 2-5.
+    """
+
+    rows: int = 1_000
+    reserve: int = 200
+    eval_rows: int = 250
+    max_scan_items: int = 2_000
+    # Flag thresholds (character error rate without spaces and numbers).
+    max_cer: float = 0.30
+    length_ratio: float = 1.5
+    min_length_gap_chars: int = 30
+
+
+@dataclass
 class DeliverableConfig:
     """Fixed-size settings for the bilingual Step 2 exam artifact."""
 
@@ -71,6 +92,7 @@ class RunConfig:
     selection: SelectionConfig
     model: ModelConfig
     deliverable: DeliverableConfig = field(default_factory=DeliverableConfig)
+    clean_dataset: CleanDatasetConfig = field(default_factory=CleanDatasetConfig)
     output_dir: str = "results"
     audio_cache_dir: str = "data/audio_cache"
     manifest_dir: str = "data/manifests"
@@ -91,6 +113,18 @@ class RunConfig:
     @property
     def metrics_dir(self) -> Path:
         return self.output_path / "metrics"
+
+    @property
+    def pool_manifest_path(self) -> Path:
+        return resolve(self.manifest_dir) / f"{self.run_name}_pool_manifest.csv"
+
+    @property
+    def clean_manifest_path(self) -> Path:
+        return resolve(self.manifest_dir) / f"{self.run_name}_clean_manifest.csv"
+
+    @property
+    def review_path(self) -> Path:
+        return self.output_path / "review" / f"{self.run_name}_review.tsv"
 
     def target_seconds(self) -> float | None:
         hours = self.selection.pilot_target_hours if self.mode == "pilot" else self.selection.target_hours
@@ -117,6 +151,7 @@ def load_config(path: str | Path, **overrides: Any) -> RunConfig:
         selection=SelectionConfig(**raw.get("selection", {})),
         model=ModelConfig(**raw.get("model", {})),
         deliverable=DeliverableConfig(**raw.get("deliverable", {})),
+        clean_dataset=CleanDatasetConfig(**(raw.get("clean_dataset") or {})),
         output_dir=raw.get("output_dir", "results"),
         audio_cache_dir=raw.get("audio_cache_dir", "data/audio_cache"),
         manifest_dir=raw.get("manifest_dir", "data/manifests"),
@@ -128,6 +163,9 @@ def load_config(path: str | Path, **overrides: Any) -> RunConfig:
         raise ValueError(
             "Full mode needs selection.target_hours; set an explicit evaluation-duration target."
         )
+    cd = cfg.clean_dataset
+    if not 0 < cd.eval_rows <= cd.rows or cd.reserve < 0:
+        raise ValueError("clean_dataset needs 0 < eval_rows <= rows and reserve >= 0.")
     if cfg.deliverable.candidate_limit_per_language < cfg.deliverable.rows_per_language:
         raise ValueError(
             "deliverable.candidate_limit_per_language must be at least "

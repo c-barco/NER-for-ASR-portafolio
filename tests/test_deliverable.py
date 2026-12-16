@@ -173,3 +173,25 @@ def test_overwrite_removes_a_stale_temporary_parquet_when_datasets_is_available(
         overwrite=True,
     )
     assert artifact == output and not temporary.exists()
+
+
+def test_clean_manifest_export_keeps_exactly_the_reviewed_clips(tmp_path):
+    try:
+        import datasets  # noqa: F401
+    except Exception as exc:  # local Smart App Control can block pyarrow.compute
+        pytest.skip(f"datasets is unavailable in this environment: {exc}")
+    from ner_asr.deliverable import export_step2_from_clean_manifests
+
+    clean = {language: _records_for_language(language)[:3] for language in ("en", "de")}
+    refs = {r.sample_id: f"hf://fixture:{r.sample_id}" for recs in clean.values() for r in recs}
+    output = Path(tmp_path) / "clean.parquet"
+    _, report = export_step2_from_clean_manifests(
+        clean, output_path=output, seed=42, rows_per_language=3, minimum_rows_per_language=3, source_refs=refs,
+    )
+    reloaded = reload_and_validate_parquet(output, minimum_rows=6, expected_rows=6)
+    assert set(reloaded["sample_id"]) == set(refs)
+    assert set(reloaded["audio_ref"]) == set(refs.values())
+    assert report.rows_by_language == {"en": 3, "de": 3}
+    with pytest.raises(Exception, match="expected exactly 4"):
+        export_step2_from_clean_manifests(clean, output_path=tmp_path / "x.parquet", seed=42,
+                                          rows_per_language=4, minimum_rows_per_language=3)

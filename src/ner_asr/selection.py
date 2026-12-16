@@ -162,6 +162,8 @@ def read_manifest(path: Path) -> list[AudioRecord]:
     for r in rows:
         r = {k: (v if v != "" else None) for k, v in r.items()}
         r["duration_seconds"] = float(r["duration_seconds"]) if r["duration_seconds"] else None
+        if r.get("alignment_cer") is not None:
+            r["alignment_cer"] = float(r["alignment_cer"])
         r["reference_text"] = r["reference_text"] or ""
         out.append(AudioRecord(**r))
     return out

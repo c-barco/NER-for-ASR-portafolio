@@ -92,24 +92,36 @@ def _clean_entity(text: str, cfg: NERConfig) -> str:
     return text.strip(" ,.;:!?\"'")
 
 
-def extract_entities(nlp, texts: list[str], cfg: NERConfig, batch_size: int = 32) -> list[list[dict]]:
-    """One list of entity dicts per input text (deduplicated, order preserved)."""
+def filter_entities(items, cfg: NERConfig) -> list[dict]:
+    """Apply the configured label set, determiner stripping, length limit and
+    per-clip de-duplication.
+
+    Accepts spaCy-style dicts ``{"text", "label"}`` as well as the older cache
+    schema ``{"text", "type"}``, so a cached file can never bypass the
+    configuration. Returns ``{"text", "norm", "label"}`` dicts in input order.
+    """
     keep = set(cfg.keep_labels)
-    out: list[list[dict]] = []
-    for doc in nlp.pipe(texts, batch_size=batch_size):
-        seen: set[str] = set()
-        ents: list[dict] = []
-        for ent in doc.ents:
-            if ent.label_ not in keep:
-                continue
-            text = _clean_entity(ent.text, cfg)
-            norm = normalize_text(text)
-            if len(text) < cfg.min_chars or not norm or norm in seen:
-                continue
-            seen.add(norm)
-            ents.append({"text": text, "norm": norm, "label": ent.label_})
-        out.append(ents)
+    seen: set[str] = set()
+    out: list[dict] = []
+    for item in items or []:
+        label = str(item.get("label", item.get("type", "")))
+        if label not in keep:
+            continue
+        text = _clean_entity(str(item.get("text", "")), cfg)
+        norm = normalize_text(text)
+        if len(text) < cfg.min_chars or not norm or norm in seen:
+            continue
+        seen.add(norm)
+        out.append({"text": text, "norm": norm, "label": label})
     return out
+
+
+def extract_entities(nlp, texts: list[str], cfg: NERConfig, batch_size: int = 32) -> list[list[dict]]:
+    """One list of entity dicts per input text (filtered by `filter_entities`)."""
+    return [
+        filter_entities([{"text": ent.text, "label": ent.label_} for ent in doc.ents], cfg)
+        for doc in nlp.pipe(texts, batch_size=batch_size)
+    ]
 
 
 # --------------------------------------------------------------------------- #

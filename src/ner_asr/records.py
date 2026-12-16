@@ -20,6 +20,9 @@ MANIFEST_COLUMNS = [
     "dataset",
     "dataset_revision",
     "provenance",
+    # EuroSpeech's own alignment ASR output (Whisper Turbo) and its CER against the reference.
+    "alignment_asr_text",
+    "alignment_cer",
 ]
 
 
@@ -36,6 +39,8 @@ class AudioRecord:
     dataset: str | None = None
     dataset_revision: str | None = None
     provenance: str | None = None
+    alignment_asr_text: str | None = None
+    alignment_cer: float | None = None
     # Decoded audio (16 kHz mono float32) kept in memory only; never written to manifests.
     audio_array: Any = field(default=None, repr=False, compare=False)
     sampling_rate: int | None = field(default=None, repr=False, compare=False)

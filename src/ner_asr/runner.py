@@ -60,7 +60,13 @@ def run_transcription(
     batch_size: int = 1,
     retry_failed: bool = True,
     progress: bool = True,
+    row_extra: Callable[[AudioRecord], dict] | None = None,
 ) -> dict:
+    """Transcribe ``records`` not yet done in ``predictions_path``.
+
+    ``row_extra`` adds per-recording fields to each saved row (for example the
+    keyword string of a context run, so stale predictions can be detected).
+    """
     predictions_path.parent.mkdir(parents=True, exist_ok=True)
     done = load_predictions(predictions_path)
     todo = [
@@ -99,6 +105,7 @@ def run_transcription(
                     "runtime_s": res.runtime_s,
                     "timestamp": stamp,
                     **run_info,
+                    **(row_extra(r) if row_extra else {}),
                 }
                 for r, res in zip(batch, results)
             ]
@@ -115,6 +122,7 @@ def run_transcription(
                     "runtime_s": None,
                     "timestamp": stamp,
                     **run_info,
+                    **(row_extra(r) if row_extra else {}),
                 }
                 for r in batch
             ]
