@@ -19,19 +19,30 @@ come from the `train` and `validation` splits, never from these clips.
 finetunes `ibm-granite/granite-4.0-1b-speech` (the model of Steps 2-5) with a
 LoRA adapter on the English EuroSpeech data (`uk`):
 
-- Data: 2,000 training clips from the `train` split and 100 dev clips from
+- Data: 6,000 candidate clips from the `train` split and 100 dev clips from
   `validation`, 2-20 s each. Train and dev share no parliamentary session, and
   none of them comes from the `test` split.
-- Clean labels: Granite transcribes each candidate clip and its reference is
-  compared with Granite and with Whisper (`asr_transcript`). Clips with glued
-  words, a reference much shorter or longer than the speech, no Granite output,
-  or more than 40% CER (`MAX_CER`) against both transcripts are dropped without
-  listening. 25% spare candidates replace them. The dropped clips are listed in
-  `data/finetune/dropped_*.tsv`.
-- Pre-conditioning: spaCy entities (`en_core_web_trf`, as in Steps 4-5) are
-  added to the prompt as `Keywords: ...`. Training mixes four prompt types:
-  spoken entities, spoken entities plus distractors, distractors only, and no
-  keywords.
+- Clean labels: the base Granite model transcribes every candidate, and each
+  reference is compared with Granite and with Whisper (`asr_transcript`). Clips
+  with glued words, a reference much shorter or longer than the speech, no
+  Granite output, or more than 40% CER (`MAX_CER`) against both transcripts
+  while the two transcripts agree with each other are dropped without
+  listening. The dropped clips are listed in `data/finetune/dropped_*.tsv`.
+- Selection (as in the lecture): spaCy (`en_core_web_trf`, as in Steps 4-5)
+  finds the entities, and the training data is every clean clip where base
+  Granite gets at least one entity wrong (up to 2,000), plus 20% clips that are
+  already recognized well.
+- Why 6,000 candidates: about 64% of the test clips contain an entity (160 of
+  250), and Granite gets most names right, so only about 15-25% of the
+  candidates are expected to have an entity error. 2,500 candidates would give
+  about 250-600 training clips, 6,000 give about 600-1,500. The notebook prints
+  the real number and warns below 500; then raise `N_CANDIDATES` and rerun
+  (clips and Granite transcripts already done are reused).
+- Pre-conditioning: the entities are added to the prompt as `Keywords: ...`.
+  Every keyword prompt also contains 1-3 names that are not spoken, each spoken
+  name is left out with probability 0.3, and 15% of the prompts have no
+  keywords. The dev check reports WER and entity recall without keywords, with
+  the spoken names, and with the spoken names plus distractors.
 - LoRA: r=8, alpha 16, dropout 0.05, on `q_proj`/`k_proj`/`v_proj`/`o_proj`.
   Learning rate 1e-4, 2 epochs, batch 4 x 4 gradient accumulation (effective 16),
   bf16.
@@ -50,9 +61,13 @@ The GPU notebooks run on the course JupyterHub with this server configuration:
 | Image | Python 3.14 / Cuda 13.0 / PyTorch 2.12.0 |
 | Shared memory | default (64m) |
 
-The image already contains the pinned `torch` 2.15.0 and `transformers` 5.23.0
-from [requirements.txt](requirements.txt), so the install cell does not replace
-them. On a 10 GB GPU, use a batch size of 2 with 8 gradient accumulation steps
+The image ships PyTorch 2.12, while [requirements.txt](requirements.txt) pins
+`torch` 2.15.0, so the install cell upgrades torch. It must also reinstall
+`torchvision` and `torchaudio` for that version
+(`pip install -U "torch==2.15.0" torchvision torchaudio`); otherwise the image's
+old torchvision breaks `from transformers import AutoProcessor` with
+`operator torchvision::nms does not exist`. Restart the kernel after the install
+cell. On a 10 GB GPU, use a batch size of 2 with 8 gradient accumulation steps
 (the same effective batch of 16).
 
 ## Links
