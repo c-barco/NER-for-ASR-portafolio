@@ -49,6 +49,55 @@ LoRA adapter on the English EuroSpeech data (`uk`):
 - Output: the adapter, not merged into the base model, in
   `results/step6_lora_adapter/` (with `training_info.json`), also zipped to
   `results/step6_lora_adapter.zip`.
+- To check later (Step 7): numbers. `normalize_text` does not verbalise numbers,
+  so a reference "45%" (`45`) against Granite's "forty five" counts as two
+  errors although the transcript is right. The EuroSpeech references write
+  numbers as digits, so the finetuned model may learn the digit format, and part
+  of the WER gain after training can come from that format instead of from the
+  entities. Entity recall is not affected (the entity types contain no numbers).
+  For Step 7: count the dev/test clips with digits in the reference, add a
+  second WER with numbers converted to words on both sides (e.g. `num2words`),
+  report both WERs, and rescore Steps 2-5 from their saved predictions.
+  The same holds for other conventions of the parliamentary record seen in the
+  dev outputs: "right hon friend" (Granite: "right honourable friend"), "R&D"
+  vs "research and development", and decimals ("2.4%" becomes `24` after
+  normalisation). Granite itself is inconsistent (sometimes "2027", sometimes
+  "twenty thirty one").
+
+### First run (v1, 2026-12-19)
+
+Numbers for plots are in `results/step6_runs/`: `v1_log_history.csv` (loss per
+step), `v1_dev_metrics.csv` (dev table) and `v1_summary.json` (data counts,
+LoRA, diagnostics).
+
+- Data: 6,000 candidates (416 glued-word clips replaced at download), 175
+  dropped by the reference check (151 reference shorter than speech, 13 glued
+  words, 9 both ASR disagree, 5 no Granite output), 5,825 clean. 3,183 contain
+  entities; base Granite gets 3,830 of 5,697 entities right (67.2%). Training
+  data: 1,420 entity-error clips + 355 well-recognized = 1,775 clips from 18
+  sessions.
+- Training: 222 steps, 6.8 min. Eval loss 0.706 (epoch 1) and 0.669 (epoch 2).
+  The logged train loss (5.43 -> 3.39) is probably summed over the 4
+  gradient-accumulation steps.
+- Dev results (100 clips, 121 entities):
+
+  | condition | WER before | WER after | entity recall before | entity recall after |
+  |---|---|---|---|---|
+  | no keywords | 24.2% | 24.6% | 66.9% (81) | 54.5% (66) |
+  | entity keywords | 24.0% | 26.9% | 68.6% (83) | 68.6% (83) |
+  | entity keywords + distractors | 24.0% | 30.8% | 70.2% (85) | 63.6% (77) |
+
+- The finetuned model got worse. Diagnosis: of the 1,867 entities that Granite
+  misses in the training data, Whisper also misses 1,521 (81%). Most of them are
+  not spoken in the clip: speaker headers of the parliamentary record
+  ("Nick Thomas-Symonds (Torfaen) (Lab)"), the end of a header cut by the clip
+  ("Newmark)"), or text outside the audio. Some are real hard names that both
+  ASR systems miss ("Chelmsford"). The selection by entity errors therefore
+  picked mostly misaligned references, and the model learned to write names it
+  does not hear: it copies 8 of 301 distractors after training (0 before) and
+  starts transcripts with the speaker name from the keywords ("philip davies
+  it has been known..."). It also learned the style of the record ("right hon
+  friend", "it is" instead of "it's").
 
 ## Environment
 

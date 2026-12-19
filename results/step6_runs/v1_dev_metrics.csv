@@ -1,0 +1,7 @@
+model,condition,wer,entity_recall,entities_found,entities
+before,no keywords,0.242149,0.669421,81,121
+before,entity keywords,0.240496,0.685950,83,121
+before,entity keywords + distractors,0.240220,0.702479,85,121
+after,no keywords,0.2455,0.545455,66,121
+after,entity keywords,0.2691,0.685950,83,121
+after,entity keywords + distractors,0.3080,0.636364,77,121

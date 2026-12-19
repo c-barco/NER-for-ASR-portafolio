@@ -1,0 +1,35 @@
+{
+  "run": "v1",
+  "date": "2026-12-19",
+  "note": "First Step 6 run. Numbers copied from the notebook output on JupyterHub. The 'after' WER has 4 decimals (from the change table).",
+  "data": {
+    "candidates_collected": 6000,
+    "dropped_glued_words_at_download": 416,
+    "dropped_wrong_reference": {"total": 175, "reference_shorter_than_speech": 151, "glued_words": 13,
+                                "both_asr_disagree": 9, "no_granite_output": 5},
+    "clean_candidates": 5825,
+    "clips_with_entities": 3183,
+    "granite_entities_right": [3830, 5697],
+    "entity_error_clips": 1420,
+    "well_recognized_clips": 355,
+    "train_clips": 1775,
+    "train_conditions": {"all entities + distractors": 694, "some entities dropped + distractors": 424,
+                         "distractors only": 393, "no keywords": 264},
+    "train_sessions": 18,
+    "dev_clips": 100,
+    "dev_dropped": 0,
+    "dev_entities": 121
+  },
+  "lora": {"r": 8, "alpha": 16, "dropout": 0.05, "target_modules": ["k_proj", "o_proj", "q_proj", "v_proj"],
+           "trainable_params": 4259840, "all_params": 2317401436, "adapted_layers": 160},
+  "training": {"epochs": 2, "steps": 222, "learning_rate": 0.0001, "effective_batch": 16,
+               "train_runtime_s": 408.7708, "train_loss": 3.9522482790388502,
+               "eval_loss": {"epoch_1": 0.7058364748954773, "epoch_2": 0.6685766577720642},
+               "note": "logged train loss is probably summed over the 4 gradient-accumulation steps (divided by 4 it is close to eval_loss)"},
+  "diagnostics": {
+    "entities_missed_by_granite_in_train": 1867,
+    "of_which_whisper_has_them": 346,
+    "of_which_whisper_misses_them_too": 1521,
+    "dev_distractors_copied_into_transcript": {"before": [0, 301], "after": [8, 301]}
+  }
+}
