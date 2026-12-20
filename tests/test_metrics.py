@@ -45,3 +45,15 @@ def test_normalization():
     assert lecturer_normalize("anti-poverty") == "antipoverty"
     # numbers are deliberately not verbalised (known limitation)
     assert normalize_text("120") == "120"
+
+
+def test_normalize_text_numbers():
+    from ner_asr.normalize import normalize_text_numbers as n
+
+    assert n("for up to 37 pitches by 2031") == n("for up to thirty-seven pitches by twenty thirty-one")
+    assert n("45% of the world") == n("forty five percent of the world") == "forty five per cent of the world"
+    assert n("Of the £4.76 million allocated") == "of the four point seven six million pounds allocated"
+    assert n("the 21st century") == "the twenty first century"
+    assert n("2,000 people in 2007") == "two thousand people in two thousand and seven"
+    assert n("no numbers here") == "no numbers here"
+    assert n(None) == ""

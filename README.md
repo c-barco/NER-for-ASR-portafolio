@@ -19,8 +19,8 @@ come from the `train` and `validation` splits, never from these clips.
 finetunes `ibm-granite/granite-4.0-1b-speech` (the model of Steps 2-5) with a
 LoRA adapter on the English EuroSpeech data (`uk`):
 
-- Data: 6,000 candidate clips from the `train` split and 100 dev clips from
-  `validation`, 2-20 s each. Train and dev share no parliamentary session, and
+- Data: 12,000 candidate clips from the `train` split and 100 dev clips (from
+  200 candidates) from `validation`, 2-20 s each. Train and dev share no parliamentary session, and
   none of them comes from the `test` split.
 - Clean labels: the base Granite model transcribes every candidate, and each
   reference is compared with Granite and with Whisper (`asr_transcript`). Clips
@@ -28,41 +28,53 @@ LoRA adapter on the English EuroSpeech data (`uk`):
   Granite output, or more than 40% CER (`MAX_CER`) against both transcripts
   while the two transcripts agree with each other are dropped without
   listening. The dropped clips are listed in `data/finetune/dropped_*.tsv`.
+- Clips that do not match the audio (since v2, train and dev): clips whose
+  reference has parentheses (speaker headers like "(Torfaen) (Lab)" and names
+  like "(Mr Newmark)" are not spoken), clips whose reference differs by more
+  than 30% CER from Granite (`MAX_CER_GRANITE`, numbers written as words first),
+  and clips with an entity that neither Granite nor Whisper writes.
 - Selection (as in the lecture): spaCy (`en_core_web_trf`, as in Steps 4-5)
-  finds the entities, and the training data is every clean clip where base
-  Granite gets at least one entity wrong (up to 2,000), plus 20% clips that are
-  already recognized well.
-- Why 6,000 candidates: about 64% of the test clips contain an entity (160 of
-  250), and Granite gets most names right, so only about 15-25% of the
-  candidates are expected to have an entity error. 2,500 candidates would give
-  about 250-600 training clips, 6,000 give about 600-1,500. The notebook prints
-  the real number and warns below 500; then raise `N_CANDIDATES` and rerun
-  (clips and Granite transcripts already done are reused).
+  finds the entities. An entity error is an entity that Granite misses and
+  Whisper writes, so the name is really spoken. The training data is every
+  clip with an entity error (up to 2,000), plus 20% clips that are already
+  recognized well.
+- Why 12,000 candidates: in v1 (6,000 candidates) Whisper confirmed only 346 of
+  the 1,867 entities Granite missed, so about 300 clips. 12,000 give about 600
+  before the checks above. The notebook prints the real number and warns below
+  300; then raise `N_CANDIDATES` and rerun (clips and Granite transcripts
+  already done are reused).
 - Pre-conditioning: the entities are added to the prompt as `Keywords: ...`.
   Every keyword prompt also contains 1-3 names that are not spoken, each spoken
   name is left out with probability 0.3, and 15% of the prompts have no
-  keywords. The dev check reports WER and entity recall without keywords, with
-  the spoken names, and with the spoken names plus distractors.
+  keywords. The dev check reports WER, WER with numbers as words
+  (`wer_numbers`), entity recall and the share of distractors copied into the
+  transcript, without keywords, with the spoken names, and with the spoken names
+  plus distractors.
 - LoRA: r=8, alpha 16, dropout 0.05, on `q_proj`/`k_proj`/`v_proj`/`o_proj`.
   Learning rate 1e-4, 2 epochs, batch 4 x 4 gradient accumulation (effective 16),
   bf16.
 - Output: the adapter, not merged into the base model, in
   `results/step6_lora_adapter/` (with `training_info.json`), also zipped to
   `results/step6_lora_adapter.zip`.
-- To check later (Step 7): numbers. `normalize_text` does not verbalise numbers,
-  so a reference "45%" (`45`) against Granite's "forty five" counts as two
-  errors although the transcript is right. The EuroSpeech references write
-  numbers as digits, so the finetuned model may learn the digit format, and part
-  of the WER gain after training can come from that format instead of from the
-  entities. Entity recall is not affected (the entity types contain no numbers).
-  For Step 7: count the dev/test clips with digits in the reference, add a
-  second WER with numbers converted to words on both sides (e.g. `num2words`),
-  report both WERs, and rescore Steps 2-5 from their saved predictions.
-  The same holds for other conventions of the parliamentary record seen in the
-  dev outputs: "right hon friend" (Granite: "right honourable friend"), "R&D"
-  vs "research and development", and decimals ("2.4%" becomes `24` after
-  normalisation). Granite itself is inconsistent (sometimes "2027", sometimes
-  "twenty thirty one").
+- Numbers: `normalize_text` does not verbalise numbers, so a reference "45%"
+  (`45`) against Granite's "forty five" counted as two errors although the
+  transcript is right (in the dev outputs: "37" vs "thirty seven", "2031" vs
+  "twenty thirty one"). The EuroSpeech references write numbers as digits, so
+  the finetuned model may also learn the digit format, and part of a WER gain
+  could come from that instead of from the entities. Entity recall is not
+  affected (the entity types contain no numbers).
+  Fix (since v2): `normalize_text_numbers` in `src/ner_asr/normalize.py` writes
+  numbers as words with `num2words` before normalising ("45%" -> "forty five per
+  cent", "£4.76 million" -> "four point seven six million pounds", "21st" ->
+  "twenty first", 4-digit years "2031" -> "twenty thirty one"). Notebook 03 uses
+  it for the CER check against Granite and reports `wer_numbers` next to `wer`;
+  `wer` stays as before, comparable with Steps 2-5. The training references are
+  not changed. Still to do for Step 7: report `wer_numbers` on the test set and
+  rescore Steps 2-5 from their saved predictions.
+  Decimals are covered too ("2.4%" became `24` with `normalize_text`, now "two
+  point four per cent"). Not fixed, same kind of problem: other conventions of
+  the parliamentary record seen in the dev outputs, "right hon friend" (Granite:
+  "right honourable friend") and "R&D" vs "research and development".
 
 ### First run (v1, 2026-12-19)
 
@@ -98,6 +110,12 @@ LoRA, diagnostics).
   starts transcripts with the speaker name from the keywords ("philip davies
   it has been known..."). It also learned the style of the record ("right hon
   friend", "it is" instead of "it's").
+- Changes for v2: 12,000 candidates; drop train and dev clips whose reference
+  has parentheses, differs by more than 30% CER from Granite, or has an entity
+  that neither ASR system writes; an entity error must be confirmed by Whisper;
+  `wer_numbers` and `distractors_copied` in the dev check; before/after examples
+  of the same dev clips. The v1 dev set (100 clips) and the v2 dev set differ,
+  so v1 and v2 are compared on the test set in Step 7.
 
 ## Environment
 
