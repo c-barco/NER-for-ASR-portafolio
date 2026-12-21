@@ -117,6 +117,48 @@ LoRA, diagnostics).
   of the same dev clips. The v1 dev set (100 clips) and the v2 dev set differ,
   so v1 and v2 are compared on the test set in Step 7.
 
+### Second run (v2, 2026-12-21)
+
+Numbers in `results/step6_runs/v2_summary.json` (the notebook also writes
+`v2_log_history.csv` and `v2_dev_metrics.csv` on the GPU machine).
+
+- Data: 12,000 candidates, 369 dropped by the reference check, 11,631 clean.
+  The new checks drop 3,672 more (1,810 entity heard by neither ASR, 1,174 far
+  from Granite, 688 parentheses), 7,959 remain. On them base Granite gets 5,535
+  of 5,922 entities right (93.5%, against 67.2% in v1): most v1 "entity errors"
+  were names that are not spoken. Training data: 358 confirmed entity-error
+  clips + 90 well-recognized = 448 clips.
+- Dev: 200 candidates, 2 dropped by the reference check, 71 by the new checks,
+  first 100 of the remaining 127 used (70 entities).
+- Training: 56 steps, 2 min. Logged loss 63.9 (step 1) -> 14.2 (step 50), eval
+  loss 3.87 (epoch 1) and 2.96 (epoch 2). The step-1 loss uses the base weights
+  (LoRA starts at zero), yet it is about 12x the v1 value (5.43), and the eval
+  loss about 5x v1: not explained yet.
+- Dev results (100 clips, 70 entities):
+
+  | condition | WER before | WER after | wer_numbers before | wer_numbers after | entity recall before | entity recall after | distractors copied |
+  |---|---|---|---|---|---|---|---|
+  | no keywords | 18.9% | 24.6% | 17.4% | 23.6% | 91.4% | 85.7% | |
+  | entity keywords | 18.6% | 27.1% | 17.0% | 26.2% | 95.7% | 91.4% | |
+  | entity keywords + distractors | 18.8% | 38.4% | 17.0% | 38.7% | 94.3% | 91.4% | 0% -> 4.3% |
+
+- Cleaning the dev set alone lowered the base WER from 24% (v1 dev) to 19%;
+  number formatting accounts for about 1.5 points of it.
+- The finetuned model got worse again, and in the distractor condition one dev
+  clip degenerates into "and and and ..." until the token limit. Together with
+  the very high step-1 loss this points to a problem in the training batches
+  (inputs or labels), not only in the data selection.
+- Cause: the base model's loss is 8-25 per token on single clips of both train
+  and dev (no padding involved). `GraniteSpeechForConditionalGeneration`
+  (transformers 5.23.0) computes the cross-entropy of `lm_head(hidden)` without
+  dividing by `text_config.logits_scaling` (8.0), which the Granite language
+  model does. Greedy decoding is not affected (same argmax), so the WER of the
+  base model was right, but training mostly taught the LoRA to shrink the
+  logits. The model also ignores `num_items_in_batch`, so with gradient
+  accumulation every step used 4x the gradient. Fix (v3): the notebook computes
+  the loss itself (`compute_loss_func=granite_loss`: logits / 8, normalized over
+  the accumulated batch).
+
 ## Environment
 
 The GPU notebooks run on the course JupyterHub with this server configuration:

@@ -1,0 +1,50 @@
+{
+  "run": "v2",
+  "date": "2026-12-21",
+  "note": "Second Step 6 run. Numbers copied from the notebook output on JupyterHub; the notebook also writes v2_log_history.csv and v2_dev_metrics.csv there. The 'after' values have 4 decimals (from the change tables).",
+  "data": {
+    "candidates_collected": 12000,
+    "dropped_wrong_reference": {"total": 369, "reference_shorter_than_speech": 337, "glued_words": 18,
+                                "both_asr_disagree": 10, "no_granite_output": 7},
+    "clean_candidates": 11631,
+    "clips_with_entities": 6878,
+    "dropped_not_heard": {"total": 3672, "entity heard by neither ASR": 1810, "far from Granite": 1174,
+                          "parentheses": 688},
+    "heard_candidates": 7959,
+    "heard_clips_with_entities": 3785,
+    "granite_entities_right": [5535, 5922],
+    "entity_error_clips": 358,
+    "well_recognized_clips": 90,
+    "train_clips": 448,
+    "dev": {"candidates": 200, "dropped_wrong_reference": 2, "dropped_not_heard": 71,
+            "not_heard": {"parentheses": 17, "entity heard by neither ASR": 29, "far from Granite": 25},
+            "kept": 127, "used": 100, "entities": 70}
+  },
+  "training": {
+    "epochs": 2, "steps": 56, "learning_rate": 0.0001, "effective_batch": 16,
+    "train_runtime_s": 120.1663, "train_loss": 27.903021948678152,
+    "log": [
+      {"step": 1, "loss": 63.85480499267578, "grad_norm": 58.3808479309082, "learning_rate": 0.0001},
+      {"step": 10, "loss": 64.62310112847223, "grad_norm": 82.55594635009766, "learning_rate": 8.392857142857144e-05},
+      {"step": 20, "loss": 35.89468994140625, "grad_norm": 55.74260711669922, "learning_rate": 6.607142857142857e-05},
+      {"step": 28, "eval_loss": 3.8663692474365234},
+      {"step": 30, "loss": 18.645326232910158, "grad_norm": 27.776758193969727, "learning_rate": 4.8214285714285716e-05},
+      {"step": 40, "loss": 15.300228881835938, "grad_norm": 23.02176284790039, "learning_rate": 3.0357142857142857e-05},
+      {"step": 50, "loss": 14.248324584960937, "grad_norm": 21.528581619262695, "learning_rate": 1.25e-05},
+      {"step": 56, "eval_loss": 2.9551761150360107}
+    ],
+    "note": "step-1 loss (base weights, LoRA B = 0) is about 12x the v1 value (5.43), eval loss about 5x v1 (0.706 / 0.669): not explained yet"
+  },
+  "dev_metrics": [
+    {"model": "before", "condition": "no keywords", "wer": 0.189009, "wer_numbers": 0.173690, "entity_recall": 0.914286, "distractors_copied": null},
+    {"model": "before", "condition": "entity keywords", "wer": 0.185956, "wer_numbers": 0.169908, "entity_recall": 0.957143, "distractors_copied": null},
+    {"model": "before", "condition": "entity keywords + distractors", "wer": 0.187621, "wer_numbers": 0.170448, "entity_recall": 0.942857, "distractors_copied": 0.0},
+    {"model": "after", "condition": "no keywords", "wer": 0.2462, "wer_numbers": 0.2358, "entity_recall": 0.8571, "distractors_copied": null},
+    {"model": "after", "condition": "entity keywords", "wer": 0.2712, "wer_numbers": 0.2618, "entity_recall": 0.9143, "distractors_copied": null},
+    {"model": "after", "condition": "entity keywords + distractors", "wer": 0.3836, "wer_numbers": 0.3865, "entity_recall": 0.9143, "distractors_copied": 0.0432}
+  ],
+  "observations": [
+    "after training, with keywords + distractors, one dev clip degenerates into 'and and and ...' (repetition up to max_new_tokens)",
+    "after training, '2031' is written as '20 31' in the distractor condition"
+  ]
+}
