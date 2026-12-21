@@ -192,6 +192,28 @@ The v3 notebook uses the same selected manifests, prompts and hyperparameters
 when available. It implements the corrected loss described above, starting
 from the original base model. The dev comparisons use the same 100 recordings.
 
+### Corrected run (v3_extended, 2026-12-21)
+
+The corrected loss was trained from the original base model on the identical
+1,000 training and 100 validation clips, using the same keyword mixtures.
+The initial probe gave a built-in loss of 20.10 and a scaled loss of 2.62.
+Training completed in 126 steps (690 s); validation loss decreased from 0.625
+to 0.564 over the two epochs. The adapter was saved, reloaded and tested.
+
+| Condition | WER before | WER after | Entity recall before | Entity recall after |
+|---|---:|---:|---:|---:|
+| No keywords | 18.81% | 14.66% | 91.30% | 89.86% |
+| Entity keywords | 18.48% | 14.66% | 95.65% | 95.65% |
+| Entity keywords + distractors | 18.75% | 14.64% | 95.65% | 97.10% |
+
+WER decreased in all three validation conditions. With entities and
+distractors, entity recall increased and none of the 301 distractors were
+copied. Without keywords, entity recall decreased slightly. These are
+validation results; test-set comparisons and second-dataset degradation
+remain for Steps 7 and 8.
+
+[Executed training notebook](notebooks/03_finetune_granite_lora.ipynb) · [Run metadata](results/step6_runs/v3_extended_summary.json) · [Dev metrics](results/step6_runs/v3_extended_dev_metrics.csv)
+
 ## Environment
 
 The extended Step 6 run used the university JupyterHub with an NVIDIA A100
