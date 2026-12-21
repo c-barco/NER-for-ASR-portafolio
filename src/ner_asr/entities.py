@@ -17,15 +17,20 @@ Design notes
 from __future__ import annotations
 
 import difflib
+import json
 import random
 import re
 from collections import Counter
 from dataclasses import asdict, dataclass, field
+from hashlib import sha256
+from importlib.metadata import PackageNotFoundError, version
+from pathlib import Path
 from typing import Any
 
 import numpy as np
 
 from .normalize import normalize_text
+from .records import AudioRecord
 
 
 # --------------------------------------------------------------------------- #
@@ -62,21 +67,68 @@ class NERConfig:
 
     def to_dict(self) -> dict[str, Any]:
         d = asdict(self)
+        d["labels"] = {lang: list(labels) for lang, labels in self.labels.items()}
         d["model_name"] = self.model_name
         d["keep_labels"] = list(self.keep_labels)
         return d
+
+
+def extractor_info(cfg: NERConfig) -> dict:
+    try:
+        return {**cfg.to_dict(), "spacy_version": version("spacy"), "model_version": version(cfg.model_name)}
+    except PackageNotFoundError as exc:
+        raise RuntimeError(f"Missing package {exc.name}. Install spaCy and the {cfg.model_name} pipeline.") from exc
 
 
 def load_nlp(cfg: NERConfig):
     import spacy
 
     try:
-        return spacy.load(cfg.model_name)
+        nlp = spacy.load(cfg.model_name)
     except OSError as exc:
         raise OSError(
             f"spaCy model {cfg.model_name!r} is not installed. Run: "
             f"python -m spacy download {cfg.model_name}"
         ) from exc
+    if nlp.lang != cfg.language or "ner" not in nlp.pipe_names:
+        raise ValueError(f"{cfg.model_name} must provide NER for {cfg.language}.")
+    if not set(cfg.keep_labels).issubset(nlp.get_pipe("ner").labels):
+        raise ValueError(f"{cfg.model_name} does not support all configured labels.")
+    return nlp
+
+
+def entities_for_records(
+    records: list[AudioRecord], cfg: NERConfig, out: Path, *, run_ner: bool = True, overwrite: bool = False
+) -> tuple[dict[str, list[dict]], dict]:
+    info = extractor_info(cfg)
+    path = out / f"entities_{cfg.language}.jsonl"
+    meta = out / f"ner_config_{cfg.language}.json"
+    refs = {r.sample_id: r.reference_text for r in records}
+    if len(refs) != len(records):
+        raise ValueError("Duplicate sample IDs in the evaluation manifest.")
+    if not overwrite and path.is_file() and meta.is_file():
+        try:
+            data = path.read_bytes()
+            saved = json.loads(meta.read_bytes())
+            if saved == {**info, "entities_sha256": sha256(data).hexdigest()}:
+                rows = [json.loads(line) for line in data.splitlines() if line.strip()]
+                if len(rows) == len(refs) and {r["sample_id"]: r["reference_text"] for r in rows} == refs:
+                    return {r["sample_id"]: r["entities"] for r in rows}, info
+        except (ValueError, KeyError, TypeError):
+            pass
+    if not run_ner:
+        raise RuntimeError("No matching entity cache. Enable RUN_NER to extract entities.")
+    nlp = load_nlp(cfg)
+    extracted = extract_entities(nlp, list(refs.values()), cfg)
+    entities = dict(zip(refs, extracted, strict=True))
+    data = "".join(
+        json.dumps({"sample_id": sid, "reference_text": text, "entities": entities[sid]}, ensure_ascii=False) + "\n"
+        for sid, text in refs.items()
+    ).encode("utf-8")
+    out.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(data)
+    meta.write_text(json.dumps({**info, "entities_sha256": sha256(data).hexdigest()}, indent=2), encoding="utf-8")
+    return entities, info
 
 
 # --------------------------------------------------------------------------- #

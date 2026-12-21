@@ -258,9 +258,9 @@ def reload_and_validate_parquet(
     return dataset
 
 
-def sample_audio_reference(path: str | Path) -> str:
+def sample_audio_reference(path: str | Path, *, minimum_rows: int = MINIMUM_ROWS) -> str:
     """Return one reload-validated source reference from the lightweight artifact."""
-    dataset = reload_and_validate_parquet(path)
+    dataset = reload_and_validate_parquet(path, minimum_rows=minimum_rows)
     return dataset[0]["audio_ref"]
 
 

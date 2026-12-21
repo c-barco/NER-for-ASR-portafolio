@@ -12,6 +12,7 @@ import pytest
 from ner_asr import entities as E
 from ner_asr import review
 from ner_asr.config import load_config
+from ner_asr.pipeline import evaluation_records
 from ner_asr.records import AudioRecord
 from ner_asr.reference_check import char_error, find_glued_words, flag_reference
 from ner_asr.runner import load_predictions, run_transcription
@@ -36,6 +37,24 @@ def test_glued_words_are_found():
     ref = "in Indian society. Sudanwasalsoraisedbythehon.MemberforWestHam."
     asr = "in Indian society. Sudan was also raised by the Honourable Member from West Ham."
     assert find_glued_words(ref, [asr]) == ["Sudanwasalsoraisedbythehon", "MemberforWestHam"]
+
+
+def test_short_glued_words_require_consecutive_evidence():
+    assert find_glued_words("together", ["to find a solution we should get better support for her"]) == []
+    assert find_glued_words("together", ["to get", "her reply"]) == []
+    assert find_glued_words("ourcolleagues", ["our colleagues agree"]) == ["ourcolleagues"]
+    ref = "WelshGovernmentwearenotgivingmoneytoWales"
+    assert find_glued_words(ref, ["Welsh government that's not giving money to Wales"]) == [ref]
+
+
+def test_both_transcripts_supply_a_missing_passage_below_cer_threshold():
+    ref = ("We will approve the final proposal in two weeks and provide a public report for everyone here "
+           "today before this committee meets again to discuss the results of the inquiry.")
+    extra = " We must protect our schools."
+    assert char_error(ref, ref + extra) < 0.30
+    assert flag_reference(ref, ref + extra, ref + extra).flags == ["reference_shorter_than_speech"]
+    assert flag_reference(ref, ref + extra, ref).flags == []
+    assert flag_reference(ref, ref + extra, None).flags == []
 
 
 def test_real_long_words_are_not_glued():
@@ -185,6 +204,96 @@ def test_select_flagged_syntax():
     assert [r["sample_id"] for r in review.select_flagged(rows, "glued_words")] == ["s1", "s3", "s5"]
     with pytest.raises(ValueError):
         review.select_flagged(rows, "99")
+    with pytest.raises(ValueError, match="both keep and drop"):
+        review.apply_decisions(rows, drop="1-3", keep="2")
+    assert rows[0]["decision"] == "keep"
+
+
+def test_old_auto_keep_is_not_a_listening_decision(tmp_path):
+    cfg = make_cfg(tmp_path)
+    record = make_records()[0]
+    original = {record.sample_id: {"status": "ok", "prediction": GOOD}}
+    initial = review.review_rows(cfg, [record], original, [])
+    assert initial[0]["decision_source"] == "auto"
+    record.reference_text = BAD
+    pending = review.review_rows(cfg, [record], original, initial)
+    assert pending[0]["flags"] and pending[0]["decision"] == ""
+    review.apply_decisions(pending, keep="1")
+    assert review.review_rows(cfg, [record], original, pending)[0]["decision"] == "keep"
+    record.reference_text += " This changed."
+    assert review.review_rows(cfg, [record], original, pending)[0]["decision"] == ""
+    review.apply_decisions(pending, drop="1")
+    record.reference_text = GOOD
+    again = review.review_rows(cfg, [record], original, pending)
+    assert again[0]["flags"] == "previous_drop" and again[0]["decision"] == ""
+
+
+def test_resuming_without_model_or_inference_keeps_review(tmp_path):
+    cfg = make_cfg(tmp_path)
+    run_prepare(cfg, make_records(bad={"id00", "id01", "id02", "id03"}))
+    before = cfg.review_path.read_bytes()
+    assert review.prepare_pool(cfg, transcribe=False) == []
+    assert cfg.review_path.read_bytes() == before
+    review.prepare_pool(cfg)
+    assert cfg.review_path.read_bytes() == before
+    cfg.selection.seed += 1
+    with pytest.raises(ValueError, match="settings"):
+        review.prepare_pool(cfg)
+
+
+def test_failed_inference_does_not_replace_review_or_select_failures(tmp_path):
+    cfg = make_cfg(tmp_path)
+    run_prepare(cfg, make_records())
+    before = cfg.review_path.read_bytes()
+    cfg.model.revision = "changed"
+    with pytest.raises(RuntimeError, match="incomplete Granite"):
+        review.prepare_pool(cfg, transcriber=FakeGranite({}))
+    assert cfg.review_path.read_bytes() == before
+    with pytest.raises(ValueError, match="stale baseline"):
+        review.build_clean(cfg)
+    assert not cfg.manifest_path.exists()
+    _, model = run_prepare(cfg, make_records())
+    assert model.calls == 5
+    assert len(review.build_clean(cfg)) == cfg.clean_dataset.rows
+
+
+@pytest.mark.parametrize("defect", ["duplicate", "typo", "stale"])
+def test_build_rejects_bad_review_table(defect, tmp_path):
+    cfg = make_cfg(tmp_path)
+    rows, _ = run_prepare(cfg, make_records())
+    if defect == "duplicate":
+        rows.append(rows[0])
+    elif defect == "typo":
+        rows[0]["decision"] = "dorp"
+    else:
+        rows[0]["human_text"] = BAD
+    review.write_review(rows, cfg.review_path)
+    with pytest.raises(ValueError, match="Duplicate|Invalid decision|Stale review"):
+        review.build_clean(cfg)
+    assert not cfg.manifest_path.exists()
+
+
+def test_changed_review_blocks_use_of_old_manifests(tmp_path, monkeypatch):
+    cfg = make_cfg(tmp_path)
+    cfg.dataset.name = "fx"
+    cfg.reviewed_manifest = True
+    rows, _ = run_prepare(cfg, make_records(bad={f"id{i:02d}" for i in range(8)}))
+    answers = iter(["a", "cancel", "d", "q"])
+    monkeypatch.setattr("builtins.input", lambda _: next(answers))
+    review.interactive_review(cfg, play_audio=False)
+    rows = review.read_review(cfg.review_path)
+    assert rows[0]["decision_source"] == "interactive"
+    assert [r["decision"] for r in rows] == ["drop", "", "", "", ""]
+    review.apply_decisions(rows, keep="all")
+    review.write_review(rows, cfg.review_path)
+    review.build_clean(cfg)
+    assert evaluation_records(cfg)[0].sample_id == rows[1]["sample_id"]
+    review.apply_decisions(rows, keep="1")
+    review.write_review(rows, cfg.review_path)
+    with pytest.raises(ValueError, match="Rerun build"):
+        evaluation_records(cfg)
+    review.build_clean(cfg)
+    assert evaluation_records(cfg)[0].sample_id == rows[0]["sample_id"]
 
 
 def test_manifest_keeps_alignment_fields(tmp_path):

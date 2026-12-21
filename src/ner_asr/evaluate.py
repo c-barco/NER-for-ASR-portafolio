@@ -5,12 +5,13 @@ from __future__ import annotations
 import csv
 import json
 import math
+from collections.abc import Callable
 from pathlib import Path
 
 from .metrics import corpus_scores, describe, score_utterance
 from .normalize import NORMALIZATION_VERSION, lecturer_normalize, normalize_text
 from .records import AudioRecord
-from .runner import load_predictions
+from .runner import load_predictions, prediction_matches
 
 RESULT_COLUMNS = [
     "sample_id",
@@ -41,11 +42,21 @@ RESULT_COLUMNS = [
 ]
 
 
-def build_results(records: list[AudioRecord], predictions_path: Path) -> list[dict]:
+def build_results(
+    records: list[AudioRecord],
+    predictions_path: Path,
+    *,
+    run_info: dict | None = None,
+    row_extra: Callable[[AudioRecord], dict] | None = None,
+) -> list[dict]:
     preds = load_predictions(predictions_path)
     rows = []
     for rec in records:
         p = preds.get(rec.sample_id)
+        if run_info is not None and not prediction_matches(
+            p, run_info, row_extra(rec) if row_extra else None, retry_failed=False
+        ):
+            raise ValueError(f"Missing or stale prediction for {rec.sample_id}. Rerun inference before scoring.")
         status = p["status"] if p else "missing"
         prediction = p.get("prediction") if p else None
         ref_norm = normalize_text(rec.reference_text)
@@ -246,7 +257,7 @@ def export(rows: list[dict], summary: dict, out_dir: Path, run_name: str) -> dic
     _write_result_table(tsv_path, sorted(rows, key=_wer_descending_key), delimiter="\t")
     json_path = out_dir / f"{run_name}_summary.json"
     with open(json_path, "w", encoding="utf-8") as f:
-        json.dump(_nan_to_none(summary), f, indent=2)
+        json.dump(nan_to_none(summary), f, indent=2, allow_nan=False)
     return {
         "per_recording_csv": csv_path,
         "per_recording_tsv": tsv_path,
@@ -254,13 +265,13 @@ def export(rows: list[dict], summary: dict, out_dir: Path, run_name: str) -> dic
     }
 
 
-def _nan_to_none(obj):
-    if isinstance(obj, float) and math.isnan(obj):
+def nan_to_none(obj):
+    if isinstance(obj, float) and not math.isfinite(obj):
         return None
     if isinstance(obj, dict):
-        return {k: _nan_to_none(v) for k, v in obj.items()}
+        return {k: nan_to_none(v) for k, v in obj.items()}
     if isinstance(obj, list):
-        return [_nan_to_none(v) for v in obj]
+        return [nan_to_none(v) for v in obj]
     return obj
 
 

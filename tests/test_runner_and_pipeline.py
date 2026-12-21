@@ -5,6 +5,8 @@ import json
 import math
 from types import SimpleNamespace
 
+import pytest
+
 from ner_asr.adapters import iter_records
 from ner_asr.config import DatasetConfig, SelectionConfig
 from ner_asr.evaluate import RESULT_COLUMNS, build_results, export, summarize
@@ -90,6 +92,53 @@ def test_transcriber_only_receives_audio_paths(kaldi_fixture, tmp_path):
     flat = [p for call in t.calls for p in call]
     assert flat and all(p.endswith(".wav") for p in flat)
     assert not any(r.reference_text in p for r in recs for p in flat)
+
+
+def test_cache_requires_matching_run_and_keywords(kaldi_fixture, tmp_path):
+    a, b = load_fixture(kaldi_fixture)[:2]
+    path = tmp_path / "context.jsonl"
+    model = {"model_revision": "a", "condition": "entities"}
+    keywords = {a.sample_id: "London", b.sample_id: "York"}
+    transcribe = FakeTranscriber()
+
+    def extra(rec):
+        return {"keywords": keywords[rec.sample_id]}
+
+    def run():
+        return run_transcription([a, b], transcribe, path, run_info=model, row_extra=extra, progress=False)
+
+    assert run()["ok"] == 2
+    assert run()["already_done"] == 2
+    keywords[a.sample_id] = "Wales"
+    with pytest.raises(ValueError, match="stale"):
+        build_results([a, b], path, run_info=model, row_extra=extra)
+    assert run()["ok"] == 1
+    assert transcribe.calls[-1] == [a.audio_ref]
+    assert load_predictions(path)[a.sample_id]["keywords"] == "Wales"
+    model["model_revision"] = "b"
+    assert run()["ok"] == 2
+    assert len(build_results([a, b], path, run_info=model, row_extra=extra)) == 2
+
+
+def test_resume_after_truncated_jsonl_and_missing_keywords(kaldi_fixture, tmp_path):
+    rec = load_fixture(kaldi_fixture)[0]
+    path = tmp_path / "context.jsonl"
+    run_transcription([rec], FakeTranscriber(), path, run_info={}, progress=False)
+    with path.open("ab") as f:
+        f.write(b'{"sample_id": "\xc3')
+    stats = run_transcription([rec], FakeTranscriber(), path, run_info={}, progress=False,
+                              row_extra=lambda r: {"keywords": ""})
+    assert stats["ok"] == 1
+    assert load_predictions(path)[rec.sample_id]["keywords"] == ""
+
+
+def test_failed_retry_setting_only_applies_to_the_same_run(kaldi_fixture, tmp_path):
+    rec = load_fixture(kaldi_fixture)[0]
+    path = tmp_path / "context.jsonl"
+    run_transcription([rec], FakeTranscriber(fail_ids=[rec.sample_id]), path, run_info={}, progress=False)
+    for info, expected in [({}, 0), ({"condition": "new"}, 1)]:
+        stats = run_transcription([rec], FakeTranscriber(), path, run_info=info, progress=False, retry_failed=False)
+        assert stats["ok"] == expected
 
 
 def test_evaluation_export_counts_failures(kaldi_fixture, tmp_path):

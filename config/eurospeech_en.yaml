@@ -1,4 +1,5 @@
 run_name: eurospeech_en_test_clean
+reviewed_manifest: true
 mode: pilot
 context_mode: none
 dataset:

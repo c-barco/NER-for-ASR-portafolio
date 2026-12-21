@@ -1,0 +1,216 @@
+{
+  "base_model": "ibm-granite/granite-4.0-1b-speech",
+  "base_model_revision": "bd87ab862416353633ea431fe49b1614003623c5",
+  "dataset": "disco-eth/EuroSpeech@7a55bbcee3933f5d9817bb2d4c37399d596f543d (uk, English)",
+  "train_clips": 1000,
+  "initial_candidates": 12000,
+  "additional_candidates_reviewed": 6072,
+  "initial_confirmed_error_clips": 351,
+  "additional_confirmed_error_clips": 449,
+  "additional_stream_seed": 43,
+  "well_recognized_clips": 200,
+  "entity_error_clips": 800,
+  "keyword_mixture": {
+    "p_no_keywords": 0.15,
+    "p_drop_entity": 0.3,
+    "distractors": [
+      1,
+      3
+    ]
+  },
+  "dev_clips": 100,
+  "train_conditions": {
+    "no keywords": 162,
+    "distractors only": 212,
+    "all entities + distractors": 396,
+    "some entities dropped + distractors": 230
+  },
+  "prompt": "<|audio|>can you transcribe the speech into a written format? [Keywords: <entities>]",
+  "lora": {
+    "r": 8,
+    "alpha": 16,
+    "dropout": 0.05,
+    "target_modules": [
+      "k_proj",
+      "o_proj",
+      "q_proj",
+      "v_proj"
+    ]
+  },
+  "training": {
+    "epochs": 2,
+    "learning_rate": 0.0001,
+    "effective_batch": 16
+  },
+  "run": "v2_extended",
+  "baseline_inference_batch_size": 1,
+  "torch_version": "2.7.1+cu126",
+  "dev_wer": [
+    {
+      "model": "before",
+      "condition": "no keywords",
+      "wer": 0.188069594034797,
+      "wer_numbers": 0.17378458232608113,
+      "entity_recall": 0.9130434782608695,
+      "distractors_copied": null
+    },
+    {
+      "model": "before",
+      "condition": "entity keywords",
+      "wer": 0.18475559237779618,
+      "wer_numbers": 0.1697555734622616,
+      "entity_recall": 0.9565217391304348,
+      "distractors_copied": null
+    },
+    {
+      "model": "before",
+      "condition": "entity keywords + distractors",
+      "wer": 0.18751726042529687,
+      "wer_numbers": 0.17190437818963203,
+      "entity_recall": 0.9565217391304348,
+      "distractors_copied": 0.0033222591362126247
+    },
+    {
+      "model": "after",
+      "condition": "no keywords",
+      "wer": 0.43330571665285833,
+      "wer_numbers": 0.42277733011012625,
+      "entity_recall": 0.782608695652174,
+      "distractors_copied": null
+    },
+    {
+      "model": "after",
+      "condition": "entity keywords",
+      "wer": 0.42225904446285556,
+      "wer_numbers": 0.4125705076551168,
+      "entity_recall": 0.8115942028985508,
+      "distractors_copied": null
+    },
+    {
+      "model": "after",
+      "condition": "entity keywords + distractors",
+      "wer": 0.34548467274233635,
+      "wer_numbers": 0.33736234219715283,
+      "entity_recall": 0.8405797101449275,
+      "distractors_copied": 0.009966777408637873
+    }
+  ],
+  "log_history": [
+    {
+      "loss": 297.1678161621094,
+      "grad_norm": 256.44598388671875,
+      "learning_rate": 0.0001,
+      "epoch": 0.016,
+      "step": 1
+    },
+    {
+      "loss": 244.85378689236111,
+      "grad_norm": 297.41632080078125,
+      "learning_rate": 9.285714285714286e-05,
+      "epoch": 0.16,
+      "step": 10
+    },
+    {
+      "loss": 127.70838623046875,
+      "grad_norm": 141.82847595214844,
+      "learning_rate": 8.492063492063493e-05,
+      "epoch": 0.32,
+      "step": 20
+    },
+    {
+      "loss": 71.64404296875,
+      "grad_norm": 114.8350601196289,
+      "learning_rate": 7.6984126984127e-05,
+      "epoch": 0.48,
+      "step": 30
+    },
+    {
+      "loss": 52.48939819335938,
+      "grad_norm": 97.72550964355469,
+      "learning_rate": 6.904761904761905e-05,
+      "epoch": 0.64,
+      "step": 40
+    },
+    {
+      "loss": 44.45963134765625,
+      "grad_norm": 82.69309997558594,
+      "learning_rate": 6.111111111111112e-05,
+      "epoch": 0.8,
+      "step": 50
+    },
+    {
+      "loss": 36.45672607421875,
+      "grad_norm": 111.5334243774414,
+      "learning_rate": 5.3174603174603176e-05,
+      "epoch": 0.96,
+      "step": 60
+    },
+    {
+      "eval_loss": 1.8780615329742432,
+      "eval_runtime": 18.0178,
+      "eval_samples_per_second": 5.55,
+      "eval_steps_per_second": 5.55,
+      "epoch": 1.0,
+      "step": 63
+    },
+    {
+      "loss": 30.76825866699219,
+      "grad_norm": 70.50273132324219,
+      "learning_rate": 4.523809523809524e-05,
+      "epoch": 1.112,
+      "step": 70
+    },
+    {
+      "loss": 28.37883605957031,
+      "grad_norm": 73.41744232177734,
+      "learning_rate": 3.730158730158731e-05,
+      "epoch": 1.272,
+      "step": 80
+    },
+    {
+      "loss": 30.220361328125,
+      "grad_norm": 83.16555786132812,
+      "learning_rate": 2.9365079365079366e-05,
+      "epoch": 1.432,
+      "step": 90
+    },
+    {
+      "loss": 28.116806030273438,
+      "grad_norm": 72.92988586425781,
+      "learning_rate": 2.1428571428571428e-05,
+      "epoch": 1.592,
+      "step": 100
+    },
+    {
+      "loss": 25.56517791748047,
+      "grad_norm": 61.92887878417969,
+      "learning_rate": 1.3492063492063492e-05,
+      "epoch": 1.752,
+      "step": 110
+    },
+    {
+      "loss": 24.794216918945313,
+      "grad_norm": 58.04700469970703,
+      "learning_rate": 5.555555555555556e-06,
+      "epoch": 1.912,
+      "step": 120
+    },
+    {
+      "eval_loss": 1.4043575525283813,
+      "eval_runtime": 17.9277,
+      "eval_samples_per_second": 5.578,
+      "eval_steps_per_second": 5.578,
+      "epoch": 2.0,
+      "step": 126
+    },
+    {
+      "train_runtime": 682.2275,
+      "train_samples_per_second": 2.932,
+      "train_steps_per_second": 0.185,
+      "total_flos": 5834383654096800.0,
+      "train_loss": 60.70294528537326,
+      "epoch": 2.0,
+      "step": 126
+    }
+  ]
+}

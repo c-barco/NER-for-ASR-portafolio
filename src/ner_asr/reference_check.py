@@ -14,24 +14,23 @@ A clip is compared with two ASR transcripts:
 Flags (a clip can have several):
 
 ``glued_words``
-    The reference contains words joined without spaces. Detected only where every
-    piece is a word one of the ASR systems produced for this clip (or, for long
-    runs of >= 3 pieces, a common function word or another word of the same
-    reference), so real long words are not flagged.
+    A token matches consecutive words in an ASR transcript. Long runs may
+    also include function words or words elsewhere in the reference.
 ``both_asr_disagree``
     The reference differs from *both* ASR outputs by more than ``max_cer`` while
     the two ASR outputs agree with each other (their difference is at most
     ``max_cer``). If the two ASR outputs also disagree with each other, the audio
     is probably just hard, and the clip is not flagged.
 ``reference_shorter_than_speech``
-    Granite's output is much longer than the reference. Whisper is not required
-    to agree: it can skip speech, and the reference was aligned to its output.
-    Granite can also produce text that was not spoken, which is why a listener
-    confirms every flag.
+    Granite's output is much longer than the reference, or both transcripts
+    contain the same substantial passage missing from the reference.
 ``reference_longer_than_speech``
     The reference is much longer than both ASR outputs.
 ``no_granite_output``
     Granite failed or returned nothing, so the clip cannot be compared.
+``previous_drop``
+    A previously excluded recording no longer triggers automatic flags.
+    The review table keeps it pending until a new decision is recorded.
 
 Flags only select clips for listening; a person decides which clips are dropped.
 Character error rates are computed on normalised text without spaces, digits
@@ -44,6 +43,7 @@ from __future__ import annotations
 import re
 import unicodedata
 from dataclasses import dataclass, field
+from difflib import SequenceMatcher
 
 from .normalize import normalize_text
 
@@ -53,6 +53,7 @@ FLAGS = (
     "reference_shorter_than_speech",
     "reference_longer_than_speech",
     "no_granite_output",
+    "previous_drop",
 )
 
 _NUMBER_WORDS = {
@@ -126,25 +127,53 @@ def _acceptable(pieces: list[str] | None, minimum: int) -> bool:
 
 def find_glued_words(text: str, asr_texts: list[str | None], min_chars: int = 6) -> list[str]:
     """Word runs in ``text`` that are several spoken words written without spaces."""
-    vocab = {t for a in asr_texts if a for t in normalize_text(a).split()}
+    transcripts = [normalize_text(a).split() for a in asr_texts if a]
+    vocab = {t for words in transcripts for t in words}
     if not text or not vocab:
         return []
     runs = [m.group(0) for m in _WORD_RUN.finditer(unicodedata.normalize("NFKC", text))]
-    counts: dict[str, int] = {}
-    for run in runs:
-        counts[run.lower()] = counts.get(run.lower(), 0) + 1
+    own = {run.lower() for run in runs}
+    candidates = {w for w in own - vocab if len(w) >= min_chars}
+    if not candidates:
+        return []
+    longest = max(map(len, candidates))
+    consecutive = set()
+    for words in transcripts:
+        for start in range(len(words)):
+            joined = ""
+            for end in range(start, len(words)):
+                piece = words[end]
+                if len(piece) == 1 and piece not in _SINGLE_CHAR_WORDS:
+                    break
+                joined += piece
+                if len(joined) > longest:
+                    break
+                if end > start and joined in candidates:
+                    consecutive.add(joined)
     glued = []
     for run in runs:
         low = run.lower()
-        if len(low) < min_chars or low in vocab:
+        if low not in candidates:
             continue
-        if _acceptable(_segment(low, vocab), 2):
+        if low in consecutive:
             glued.append(run)
         elif len(low) >= LONG_RUN:
-            own = {w for w, n in counts.items() if w != low or n > 1}
-            if _acceptable(_segment(low, vocab | own | _FUNCTION_WORDS), 3):
+            parts = _segment(low, (vocab | own | _FUNCTION_WORDS) - {low})
+            if _acceptable(parts, 3) and sum(p in vocab for p in parts) >= 2:
                 glued.append(run)
     return glued
+
+
+def _extra_passages(reference: str, transcript: str) -> set[str]:
+    ref = normalize_text(reference).split()
+    spoken = normalize_text(transcript).split()
+    passages = set()
+    for tag, _, _, start, end in SequenceMatcher(None, ref, spoken, autojunk=False).get_opcodes():
+        if tag == "insert" and end - start >= 5:
+            passage = comparable_chars(" ".join(spoken[start:end]))
+            if len(passage) >= 20 and passage not in comparable_chars(reference):
+                passages.add(passage)
+    return passages
 
 
 # --------------------------------------------------------------------------- #
@@ -200,7 +229,9 @@ def flag_reference(
         and out.cer_whisper_vs_granite <= max_cer
     ):
         out.flags.append("both_asr_disagree")
-    if much_longer(out.granite_chars, out.ref_chars):
+    if much_longer(out.granite_chars, out.ref_chars) or (
+        has_whisper and _extra_passages(reference, granite_text) & _extra_passages(reference, whisper_text)
+    ):
         out.flags.append("reference_shorter_than_speech")
     if much_longer(out.ref_chars, out.granite_chars) and (
         out.whisper_chars is None or much_longer(out.ref_chars, out.whisper_chars)

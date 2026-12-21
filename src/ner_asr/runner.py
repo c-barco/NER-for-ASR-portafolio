@@ -1,8 +1,7 @@
 """Incremental, resumable baseline transcription.
 
 * One JSON line per recording is appended (and flushed + fsynced) as soon as it is done.
-* On restart, recordings whose latest line has status "ok" are skipped; failed
-  recordings are retried unless `retry_failed=False`.
+* Resume only predictions made with the same settings and per-clip inputs.
 * Failures are recorded with their error message - never silently dropped.
 * The baseline passes NO prompt and NEVER sees reference transcripts: only
   `audio_ref` from the manifest reaches the transcriber.
@@ -31,22 +30,39 @@ def load_predictions(path: Path) -> dict[str, dict]:
     latest: dict[str, dict] = {}
     if not path.exists():
         return latest
-    with open(path, encoding="utf-8") as f:
+    with open(path, "rb") as f:
         for line in f:
             line = line.strip()
             if not line:
                 continue
             try:
                 row = json.loads(line)
-            except json.JSONDecodeError:
+            except (json.JSONDecodeError, UnicodeDecodeError):
                 continue  # a partially written last line after a crash
             latest[row["sample_id"]] = row
     return latest
 
 
-def _append(path: Path, row: dict) -> None:
-    with open(path, "a", encoding="utf-8") as f:
-        f.write(json.dumps(row, ensure_ascii=False) + "\n")
+def prediction_matches(
+    row: dict | None, run_info: dict, extra: dict | None = None, *, retry_failed: bool = True
+) -> bool:
+    if not row or row.get("status") not in {"ok", "error"}:
+        return False
+    if row["status"] == "error" and retry_failed:
+        return False
+    if row["status"] == "ok" and not isinstance(row.get("prediction"), str):
+        return False
+    expected = {**run_info, **(extra or {})}
+    return all(key in row and row[key] == value for key, value in expected.items())
+
+
+def append_prediction(path: Path, row: dict) -> None:
+    with open(path, "a+b") as f:
+        if f.tell():
+            f.seek(-1, os.SEEK_END)
+            if f.read(1) != b"\n":
+                f.write(b"\n")
+        f.write((json.dumps(row, ensure_ascii=False, allow_nan=False) + "\n").encode("utf-8"))
         f.flush()
         os.fsync(f.fileno())
 
@@ -69,10 +85,10 @@ def run_transcription(
     """
     predictions_path.parent.mkdir(parents=True, exist_ok=True)
     done = load_predictions(predictions_path)
+    extras = {r.sample_id: row_extra(r) if row_extra else {} for r in records}
     todo = [
-        r
-        for r in records
-        if r.sample_id not in done or (retry_failed and done[r.sample_id].get("status") != "ok")
+        r for r in records
+        if not prediction_matches(done.get(r.sample_id), run_info, extras[r.sample_id], retry_failed=retry_failed)
     ]
     stats = {"total": len(records), "already_done": len(records) - len(todo), "ok": 0, "error": 0}
 
@@ -105,7 +121,7 @@ def run_transcription(
                     "runtime_s": res.runtime_s,
                     "timestamp": stamp,
                     **run_info,
-                    **(row_extra(r) if row_extra else {}),
+                    **extras[r.sample_id],
                 }
                 for r, res in zip(batch, results)
             ]
@@ -122,12 +138,12 @@ def run_transcription(
                     "runtime_s": None,
                     "timestamp": stamp,
                     **run_info,
-                    **(row_extra(r) if row_extra else {}),
+                    **extras[r.sample_id],
                 }
                 for r in batch
             ]
         for row in rows:
-            _append(predictions_path, row)
+            append_prediction(predictions_path, row)
             stats[row["status"]] += 1
     stats["wall_time_s"] = time.perf_counter() - run_start
     return stats

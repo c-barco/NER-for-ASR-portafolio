@@ -31,7 +31,7 @@ class DatasetConfig:
 class SelectionConfig:
     # "pilot" uses pilot_max_items / pilot_target_hours; "full" uses target_hours.
     target_hours: float | None = None  # Required only for a full baseline evaluation.
-    pilot_target_hours: float = 0.02
+    pilot_target_hours: float | None = 0.02
     pilot_max_items: int = 5
     seed: int = 42
     min_duration_s: float = 0.5
@@ -97,6 +97,7 @@ class RunConfig:
     audio_cache_dir: str = "data/audio_cache"
     manifest_dir: str = "data/manifests"
     context_mode: str = "none"
+    reviewed_manifest: bool = False
 
     @property
     def output_path(self) -> Path:
@@ -156,6 +157,7 @@ def load_config(path: str | Path, **overrides: Any) -> RunConfig:
         audio_cache_dir=raw.get("audio_cache_dir", "data/audio_cache"),
         manifest_dir=raw.get("manifest_dir", "data/manifests"),
         context_mode=raw.get("context_mode", "none"),
+        reviewed_manifest=raw.get("reviewed_manifest", False),
     )
     if cfg.mode not in {"pilot", "full"}:
         raise ValueError(f"mode must be 'pilot' or 'full', got {cfg.mode!r}")
@@ -166,6 +168,19 @@ def load_config(path: str | Path, **overrides: Any) -> RunConfig:
     cd = cfg.clean_dataset
     if not 0 < cd.eval_rows <= cd.rows or cd.reserve < 0:
         raise ValueError("clean_dataset needs 0 < eval_rows <= rows and reserve >= 0.")
+    if not (cd.max_cer >= 0 and cd.length_ratio > 1 and cd.min_length_gap_chars >= 0):
+        raise ValueError("Review needs a nonnegative max_cer and minimum gap, and length_ratio > 1.")
+    if not isinstance(cfg.reviewed_manifest, bool):
+        raise ValueError("reviewed_manifest must be true or false.")
+    if cfg.reviewed_manifest:
+        if cfg.dataset.split != "test" or cfg.mode != "pilot":
+            raise ValueError("The reviewed evaluation requires the test split and pilot mode.")
+        if cd.eval_rows != cfg.selection.pilot_max_items or cfg.target_seconds() is not None:
+            raise ValueError("The reviewed pilot needs eval_rows = pilot_max_items and no duration cap.")
+        if cd.max_scan_items < cd.rows + cd.reserve:
+            raise ValueError("clean_dataset.max_scan_items must cover rows + reserve.")
+        if cfg.model.language != cfg.dataset.language:
+            raise ValueError("Model and dataset languages differ.")
     if cfg.deliverable.candidate_limit_per_language < cfg.deliverable.rows_per_language:
         raise ValueError(
             "deliverable.candidate_limit_per_language must be at least "

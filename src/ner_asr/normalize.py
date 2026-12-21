@@ -53,8 +53,8 @@ def lecturer_normalize(text: str) -> str:
 # --------------------------------------------------------------------------- #
 _CURRENCY = {"£": "pounds", "$": "dollars", "€": "euros"}
 _NUMBER = re.compile(
-    r"(?P<cur>[£$€])?(?P<num>\d[\d,]*(?:\.\d+)?)(?P<ord>st|nd|rd|th)?"
-    r"(?P<scale>\s+(?:thousand|million|billion|trillion)\b)?(?P<pct>\s?%)?",
+    r"(?<!\w)(?P<cur>[£$€])?(?P<num>\d[\d,]*(?:\.\d+)?)(?P<ord>st|nd|rd|th)?"
+    r"(?P<scale>\s+(?:thousand|million|billion|trillion)\b)?(?P<pct>\s?%)?(?!\w)",
     re.IGNORECASE,
 )
 _PERCENT = re.compile(r"\bpercent\b")
@@ -75,7 +75,10 @@ def _number_words(m: re.Match) -> str:
     if m.group("scale"):
         words += m.group("scale")
     if m.group("cur"):
-        words += " " + _CURRENCY[m.group("cur")]
+        currency = _CURRENCY[m.group("cur")]
+        if float(raw) == 1 and not m.group("scale"):
+            currency = currency[:-1]
+        words += " " + currency
     if m.group("pct"):
         words += " per cent"
     return words

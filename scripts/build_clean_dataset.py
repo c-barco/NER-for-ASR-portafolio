@@ -13,7 +13,7 @@ For each language config (config/eurospeech_en.yaml, config/eurospeech_de.yaml):
                  --drop 3,7,10-12       drop by review number
                  --drop glued_words     drop every clip with that flag
                  --keep 5,9             keep (reference is fine after listening)
-                 --interactive          one clip at a time: d/k/s/a/q
+                 --interactive          listen in Jupyter or open the WAV separately in a terminal
                To listen with an audio player, review in a notebook instead:
                  from ner_asr.config import load_config
                  from ner_asr.review import interactive_review
@@ -32,8 +32,8 @@ Example (repository root):
   (same for config/eurospeech_de.yaml)
   python scripts/build_clean_dataset.py export  --config config/eurospeech_en.yaml --config-de config/eurospeech_de.yaml
 
-Every decision is stored in results/review/<run_name>_review.tsv, which is
-read again by later runs, so nothing is lost when a step is repeated.
+The review TSV records decisions and their source. Changed evidence reopens
+flagged clips. An interrupted or failed transcription can resume with prepare.
 """
 
 from __future__ import annotations
@@ -53,7 +53,7 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("step", choices=["prepare", "review", "build", "export"])
     ap.add_argument("--config", required=True)
     ap.add_argument("--config-de", help="German config for the export step")
-    ap.add_argument("--no-transcribe", action="store_true", help="prepare: only select and cache the pool")
+    ap.add_argument("--no-transcribe", action="store_true", help="prepare: cache audio without rewriting the review")
     ap.add_argument("--list", action="store_true", help="review: print the flagged clips")
     ap.add_argument("--drop", help="review: 'all', review numbers like 3,7,10-12, or a flag name")
     ap.add_argument("--keep", help="review: same syntax as --drop")
@@ -99,6 +99,7 @@ def main(argv: list[str] | None = None) -> None:
         for language, c in cfgs.items():
             if c.dataset.language != language:
                 ap.error(f"{language} config has dataset.language={c.dataset.language!r}")
+            review.verify_review(c)
             records[language] = read_manifest(c.clean_manifest_path)
             if c.dataset.adapter == "hf_eurospeech":
                 refs.update({r.sample_id: eurospeech_ref(c.dataset, r.sample_id) for r in records[language]})

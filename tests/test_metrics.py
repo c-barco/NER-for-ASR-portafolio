@@ -56,4 +56,6 @@ def test_normalize_text_numbers():
     assert n("the 21st century") == "the twenty first century"
     assert n("2,000 people in 2007") == "two thousand people in two thousand and seven"
     assert n("no numbers here") == "no numbers here"
+    assert n("£1") == n("one pound")
+    assert n("A320") == "a320"
     assert n(None) == ""

@@ -13,10 +13,50 @@ from .deliverable import (
     export_step2_eurospeech_bilingual,
 )
 from .evaluate import build_results, export, summarize
+from .normalize import NORMALIZATION_VERSION
+from .records import AudioRecord
+from .review import verify_review
 from .runner import environment_info, run_transcription
 from .selection import InsufficientAudioError, cache_audio, read_manifest, select_by_duration, write_manifest
+from .transcribe import Granite4ASRTranscriber
+
+
+def evaluation_records(cfg: RunConfig) -> list[AudioRecord]:
+    if not cfg.reviewed_manifest:
+        return read_manifest(cfg.manifest_path)
+    if not cfg.clean_manifest_path.is_file() or not cfg.manifest_path.is_file():
+        raise FileNotFoundError("Reviewed manifests are missing. Complete scripts/build_clean_dataset.py build first.")
+    verify_review(cfg)
+    clean = read_manifest(cfg.clean_manifest_path)
+    evaluation = read_manifest(cfg.manifest_path)
+    if len(clean) != cfg.clean_dataset.rows or len({r.sample_id for r in clean}) != len(clean):
+        raise ValueError("The reviewed manifest has missing or duplicate clips.")
+    source = (cfg.dataset.name, cfg.dataset.revision, cfg.dataset.split)
+    if any((r.dataset, r.dataset_revision, r.source_split) != source for r in clean):
+        raise ValueError("The reviewed manifest does not match the dataset, revision or split.")
+    if evaluation != clean[:cfg.clean_dataset.eval_rows]:
+        raise ValueError("Evaluation clips differ from the start of the reviewed manifest.")
+    return evaluation
+
+
+def validate_baseline(cfg: RunConfig, rows: list[dict], summary: dict) -> list[AudioRecord]:
+    records = evaluation_records(cfg)
+    expected = {r.sample_id: r.reference_text for r in records}
+    if len(rows) != len(expected) or {r["sample_id"]: r["reference_text"] for r in rows} != expected:
+        raise ValueError("The baseline IDs or references changed. Recompute the baseline scores.")
+    info = summary.get("run_info", {})
+    if any(k not in info or info[k] != v for k, v in run_info(cfg).items()):
+        raise ValueError("The baseline settings changed. Rerun notebook 01.")
+    if summary.get("normalization") != NORMALIZATION_VERSION or summary.get("n_selected") != len(rows):
+        raise ValueError("The saved summary is out of date. Recompute the baseline scores.")
+    return records
+
 
 def step_select(cfg: RunConfig, *, overwrite: bool = False):
+    if cfg.reviewed_manifest:
+        if overwrite:
+            raise ValueError("Rebuild reviewed manifests with scripts/build_clean_dataset.py build.")
+        return evaluation_records(cfg), None
     path = cfg.manifest_path
     if path.exists() and not overwrite:
         print(f"Manifest already exists, reusing it (fixed selection): {path}")
@@ -57,6 +97,9 @@ def run_info(cfg: RunConfig) -> dict:
         "condition": "baseline_no_context",
         "model_name": cfg.model.name,
         "model_revision": cfg.model.revision,
+        "dtype": cfg.model.dtype,
+        "device": cfg.model.device,
+        "base_prompt": Granite4ASRTranscriber.BASELINE_USER_PROMPT,
         "language": cfg.model.language,
         "max_new_tokens": cfg.model.max_new_tokens,
         "batch_size": cfg.model.batch_size,
@@ -69,10 +112,8 @@ def run_info(cfg: RunConfig) -> dict:
 def step_transcribe(cfg: RunConfig, transcriber=None) -> dict:
     if cfg.context_mode != "none":
         raise ValueError("The Step 2 baseline must run with context_mode: none.")
-    records = read_manifest(cfg.manifest_path)
+    records = evaluation_records(cfg)
     if transcriber is None:
-        from .transcribe import Granite4ASRTranscriber
-
         transcriber = Granite4ASRTranscriber(cfg.model)
     # Only audio paths are passed on; prompt is fixed to None (no entity hints).
     fn = lambda paths: transcriber.transcribe_batch(paths, prompt=None)  # noqa: E731
@@ -88,8 +129,8 @@ def step_transcribe(cfg: RunConfig, transcriber=None) -> dict:
 
 
 def step_evaluate(cfg: RunConfig) -> dict:
-    records = read_manifest(cfg.manifest_path)
-    rows = build_results(records, cfg.predictions_path)
+    records = evaluation_records(cfg)
+    rows = build_results(records, cfg.predictions_path, run_info=run_info(cfg))
     summary = summarize(rows, run_info={**run_info(cfg), "environment": environment_info()})
     export(rows, summary, cfg.metrics_dir, cfg.run_name)
     print("Mean WER:", summary["per_recording_wer_mean"])
@@ -129,6 +170,8 @@ def step_export_deliverable(
 ):
     """Create the required balanced, bilingual one-file Step 2 parquet artifact."""
     _validate_bilingual_deliverable_configs(en_cfg, de_cfg)
+    if en_cfg.reviewed_manifest or de_cfg.reviewed_manifest:
+        raise ValueError("Reviewed manifests require scripts/build_clean_dataset.py export to avoid reselecting clips.")
     output = resolve("data/deliverable") / "step2_eurospeech_en_de.parquet"
     artifact, report = export_step2_eurospeech_bilingual(
         {

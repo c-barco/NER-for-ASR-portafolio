@@ -1,7 +1,7 @@
 # NER for ASR
 
-We selected EuroSpeech for this project. Step 5 compares Granite 4 Speech
-with and without named-entity keywords on the same 250 English test clips.
+We evaluated Granite 4 Speech on 250 English EuroSpeech test clips without
+keywords, with reference entities and with additional distractors.
 
 EuroSpeech references are the edited parliamentary record, and some do not
 match their audio. [scripts/build_clean_dataset.py](scripts/build_clean_dataset.py)
@@ -9,9 +9,19 @@ rebuilds the dataset from the test split: it transcribes a fixed pool of
 1,000 + 200 reserve clips per language with Granite, flags clips whose reference
 disagrees with both Whisper (EuroSpeech's `asr_transcript`) and Granite or
 contains glued words, records a listening decision for each flagged clip
-(`results/review/`), and keeps the first 1,000 clips that were not dropped. The
-first 250 of them are the evaluation set of Steps 2-5. Fine-tuning data must
+(`results/review/`), and keeps the first 1,000 accepted clips. The first 250 are intended to form the reviewed evaluation
+sample for Steps 2-5; the rebuilt test evaluation is pending. Fine-tuning data must
 come from the `train` and `validation` splits, never from these clips.
+
+## Original pilot
+
+In the distractor condition, WER fell on 39 clips, rose on 23 and stayed
+unchanged on 188. The report's figure of 36 improvements applies to the
+entity-only condition. The archived entity file contains 238 of 567 mentions
+outside the five configured labels. The extractor used for that file cannot
+be verified from its metadata.
+
+New comparisons are saved under `results/step3_5/<run_name>/`.
 
 ## Step 6: LoRA finetuning
 
@@ -19,10 +29,10 @@ come from the `train` and `validation` splits, never from these clips.
 finetunes `ibm-granite/granite-4.0-1b-speech` (the model of Steps 2-5) with a
 LoRA adapter on the English EuroSpeech data (`uk`):
 
-- Data: 12,000 candidate clips from the `train` split and 100 dev clips (from
-  200 candidates) from `validation`, 2-20 s each. Train and dev share no parliamentary session, and
+- Data: An initial 12,000 candidate clips from the `train` split, additional candidates
+  prefiltered by entities confirmed by Whisper, and 100 dev clips (from 200 candidates) from `validation`, 2-20 s each. Train and dev share no parliamentary session, and
   none of them comes from the `test` split.
-- Clean labels: the base Granite model transcribes every candidate, and each
+- Clean labels: the base Granite model transcribes eligible candidates, and each
   reference is compared with Granite and with Whisper (`asr_transcript`). Clips
   with glued words, a reference much shorter or longer than the speech, no
   Granite output, or more than 40% CER (`MAX_CER`) against both transcripts
@@ -35,14 +45,12 @@ LoRA adapter on the English EuroSpeech data (`uk`):
   and clips with an entity that neither Granite nor Whisper writes.
 - Selection (as in the lecture): spaCy (`en_core_web_trf`, as in Steps 4-5)
   finds the entities. An entity error is an entity that Granite misses and
-  Whisper writes, so the name is really spoken. The training data is every
-  clip with an entity error (up to 2,000), plus 20% clips that are already
-  recognized well.
+  Whisper writes, providing evidence that the name is spoken. The extended run selects 800 clips with confirmed entity errors and 200
+  well-recognized clips.
 - Why 12,000 candidates: in v1 (6,000 candidates) Whisper confirmed only 346 of
-  the 1,867 entities Granite missed, so about 300 clips. 12,000 give about 600
-  before the checks above. The notebook prints the real number and warns below
-  300; then raise `N_CANDIDATES` and rerun (clips and Granite transcripts
-  already done are reused).
+  the 1,867 entities Granite missed, so about 300 clips. The initial 12,000 yielded only 351 confirmed error clips in the extended run.
+  A second train-only stream supplied the remaining 449; the final dataset
+  contains 1,000 distinct training clips.
 - Pre-conditioning: the entities are added to the prompt as `Keywords: ...`.
   Every keyword prompt also contains 1-3 names that are not spoken, each spoken
   name is left out with probability 0.3, and 15% of the prompts have no
@@ -51,11 +59,11 @@ LoRA adapter on the English EuroSpeech data (`uk`):
   transcript, without keywords, with the spoken names, and with the spoken names
   plus distractors.
 - LoRA: r=8, alpha 16, dropout 0.05, on `q_proj`/`k_proj`/`v_proj`/`o_proj`.
-  Learning rate 1e-4, 2 epochs, batch 4 x 4 gradient accumulation (effective 16),
+  Learning rate 1e-4, 2 epochs, batch 1 x 16 gradient accumulation (effective 16),
   bf16.
 - Output: the adapter, not merged into the base model, in
-  `results/step6_lora_adapter/` (with `training_info.json`), also zipped to
-  `results/step6_lora_adapter.zip`.
+  `results/step6_lora_adapter_<run>/` (with `training_info.json`), also zipped to
+  `results/step6_lora_adapter_<run>.zip`.
 - Numbers: `normalize_text` does not verbalise numbers, so a reference "45%"
   (`45`) against Granite's "forty five" counted as two errors although the
   transcript is right (in the dev outputs: "37" vs "thirty seven", "2031" vs
@@ -159,29 +167,44 @@ Numbers in `results/step6_runs/v2_summary.json` (the notebook also writes
   the loss itself (`compute_loss_func=granite_loss`: logits / 8, normalized over
   the accumulated batch).
 
+### Extended run (v2_extended, 2026-12-21)
+
+The initial pool produced 351 confirmed entity-error clips after filtering.
+The additional stream (seed 43) extracted named entities and checked their
+presence in the Whisper transcript before processing each eligible audio
+with Granite. Of 6,072 additional reviewed candidates, 449 were confirmed
+entity-error clips. The final set contained 800 error clips and 200
+well-recognized clips, with 100 validation clips from distinct sessions.
+
+We trained for two epochs (126 steps, 682 s) with an effective batch size of
+16 on an A100 10 GB MIG instance. The adapter was saved, reloaded and tested.
+The validation results deteriorated in all three conditions.
+
+| Condition | WER before | WER after | Entity recall before | Entity recall after |
+|---|---:|---:|---:|---:|
+| No keywords | 18.81% | 43.33% | 91.30% | 78.26% |
+| Entity keywords | 18.48% | 42.23% | 95.65% | 81.16% |
+| Entity keywords + distractors | 18.75% | 34.55% | 95.65% | 84.06% |
+
+[Executed v2 notebook](notebooks/03_finetune_granite_lora_v2_extended.ipynb) · [Run metadata](results/step6_runs/v2_extended_summary.json) · [Dev metrics](results/step6_runs/v2_extended_dev_metrics.csv)
+
+The v3 notebook uses the same selected manifests, prompts and hyperparameters
+when available. It implements the corrected loss described above, starting
+from the original base model. The dev comparisons use the same 100 recordings.
+
 ## Environment
 
-The GPU notebooks run on the course JupyterHub with this server configuration:
-
-| Setting | Value |
-|---|---|
-| GPU | 40 GB |
-| Image type | Pytorch Notebooks |
-| Image | Python 3.14 / Cuda 13.0 / PyTorch 2.12.0 |
-| Shared memory | default (64m) |
-
-The image ships PyTorch 2.12, while [requirements.txt](requirements.txt) pins
-`torch` 2.15.0, so the install cell upgrades torch. It must also reinstall
-`torchvision` and `torchaudio` for that version
-(`pip install -U "torch==2.15.0" torchvision torchaudio`); otherwise the image's
-old torchvision breaks `from transformers import AutoProcessor` with
-`operator torchvision::nms does not exist`. Restart the kernel after the install
-cell. On a 10 GB GPU, use a batch size of 2 with 8 gradient accumulation steps
-(the same effective batch of 16).
+The extended Step 6 run used the university JupyterHub with an NVIDIA A100
+10 GB MIG GPU, Python 3.12, PyTorch 2.7.1+cu126, torchaudio 2.7.1+cu126,
+Transformers 5.23.0, PEFT 0.22.0, datasets 5.2.0 and spaCy 3.8.18 with
+`en_core_web_trf` 3.8.0. TorchAudio must match the installed PyTorch wheel.
+The other dependencies are listed in [requirements.txt](requirements.txt);
+the GPU environment supplies the matching PyTorch and TorchAudio versions.
 
 ## Links
 
-- [Step 5 report](reports/step5_report.pdf)
+- [Step 5 report](reports/Step_5_report.pdf)
 - [Step 5 results by clip](results/step3_5/comparison_en.tsv)
 - [Dataset review and baseline results](reports/pilot_baseline_results.md)
 - [Baseline notebook](notebooks/01_baseline_evaluation.ipynb)
+- [Entity and context evaluation](notebooks/02_ner_and_context_evaluation.ipynb)

@@ -1,8 +1,12 @@
 """Entity helpers: pure-Python checks plus one spaCy check (skipped if no model)."""
 import random
+import sys
+from types import SimpleNamespace
 
 import pytest
 
+from ner_asr import entities as E
+from ner_asr.records import AudioRecord
 from ner_asr.entities import (
     NERConfig, build_keywords, classify_substitution, entity_error_share, entity_hits,
     entity_word_indices, error_chunks, extract_entities, find_phrase, paired_bootstrap_ci,
@@ -51,6 +55,40 @@ def test_bootstrap_ci_contains_mean():
     assert lo <= mean <= hi
 
 
+def test_entity_cache_matches_text_model_versions_and_filter(monkeypatch, tmp_path):
+    cfg = NERConfig()
+    versions = {"spacy": "3.8.18", "en_core_web_trf": "3.8.0", "en_core_web_sm": "3.8.0"}
+    monkeypatch.setattr(E, "version", versions.__getitem__)
+    doc = SimpleNamespace(ents=[SimpleNamespace(text="York", label_="GPE"),
+                                SimpleNamespace(text="Monday", label_="DATE")])
+    nlp = SimpleNamespace(pipe=lambda texts, batch_size: [doc for _ in texts])
+    monkeypatch.setattr(E, "load_nlp", lambda cfg: nlp)
+    records = [AudioRecord("a", "clip.wav", "York on Monday")]
+    entities, info = E.entities_for_records(records, cfg, tmp_path)
+    assert entities["a"] == [{"text": "York", "norm": "york", "label": "GPE"}]
+    assert E.entities_for_records(records, cfg, tmp_path, run_ner=False) == (entities, info)
+
+    def rejects_cache():
+        with pytest.raises(RuntimeError, match="No matching"):
+            E.entities_for_records(records, cfg, tmp_path, run_ner=False)
+
+    cfg.models["en"] = "en_core_web_sm"
+    rejects_cache()
+    cfg.models["en"] = "en_core_web_trf"
+    versions[cfg.model_name] = "3.8.1"
+    rejects_cache()
+    versions[cfg.model_name] = "3.8.0"
+    cfg.min_chars = 5
+    rejects_cache()
+    cfg.min_chars = 3
+    records[0].reference_text = "York on Tuesday"
+    rejects_cache()
+    records[0].reference_text = "York on Monday"
+    assert E.entities_for_records(records, cfg, tmp_path, run_ner=False) == (entities, info)
+    (tmp_path / "entities_en.jsonl").write_text("{}", encoding="utf-8")
+    rejects_cache()
+
+
 def test_spacy_extraction_filters_labels():
     spacy = pytest.importorskip("spacy")
     try:
@@ -61,3 +99,20 @@ def test_spacy_extraction_filters_labels():
     out = extract_entities(nlp, ["Mr. Kurz spoke for the European Commission in Strasbourg on Monday."], cfg)[0]
     labels = {e["label"] for e in out}
     assert labels <= set(cfg.keep_labels) and any(e["norm"] == "strasbourg" for e in out)
+
+
+def test_pipeline_must_support_language_and_configured_labels(monkeypatch):
+    cfg = NERConfig()
+    ner = SimpleNamespace(labels=cfg.keep_labels)
+    nlp = SimpleNamespace(lang="en", pipe_names=["ner"], get_pipe=lambda name: ner)
+    monkeypatch.setitem(sys.modules, "spacy", SimpleNamespace(load=lambda model: nlp))
+    assert E.load_nlp(cfg) is nlp
+    nlp.lang = "de"
+    with pytest.raises(ValueError, match="provide NER"):
+        E.load_nlp(cfg)
+    nlp.lang, nlp.pipe_names = "en", []
+    with pytest.raises(ValueError, match="provide NER"):
+        E.load_nlp(cfg)
+    nlp.pipe_names, ner.labels = ["ner"], ["DATE"]
+    with pytest.raises(ValueError, match="configured labels"):
+        E.load_nlp(cfg)

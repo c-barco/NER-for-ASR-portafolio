@@ -10,6 +10,7 @@ import soundfile as sf
 from ner_asr import adapters
 from ner_asr.config import DatasetConfig, SelectionConfig
 from ner_asr.deliverable import (
+    DeliverableValidationError,
     export_step2_eurospeech,
     export_step2_eurospeech_bilingual,
     reload_and_validate_parquet,
@@ -117,7 +118,9 @@ def test_small_parquet_roundtrip_when_datasets_is_available(tmp_path):
     ]
     assert reloaded[0]["audio_ref"].startswith("memory-")
     assert "audio" not in reloaded.column_names
-    assert sample_audio_reference(output).startswith("memory-")
+    with pytest.raises(DeliverableValidationError, match="required minimum"):
+        sample_audio_reference(output)
+    assert sample_audio_reference(output, minimum_rows=3).startswith("memory-")
 
 
 def test_bilingual_parquet_roundtrip_is_balanced_when_datasets_is_available(tmp_path):
